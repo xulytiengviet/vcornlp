@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "vcornlp"
-version = "0.4.0"
+version = "0.5.0"
 description = "CVNSS4.0 corpus annotation store and LLS data SDK"
 requires-python = ">=3.11"
 dependencies = []
@@ -11,7 +11,8 @@ authors = [{name = "Long Ngo"}]
 license = {file = "LICENSE"}
 [project.scripts]
 vcornlp = "vcornlp.__main__:main"
+vcornlp-mcp = "vcornlp.agent_mcp:main"
 [tool.setuptools.package-data]
-vcornlp = ["schema.sql", "bridge.cjs", "task_bridge.cjs"]
+vcornlp = ["schema.sql", "bridge.cjs", "task_bridge.cjs", "agent_contract.json"]
 [tool.setuptools.packages.find]
 include = ["vcornlp*"]

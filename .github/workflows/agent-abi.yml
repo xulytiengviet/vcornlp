@@ -1,0 +1,43 @@
+name: Agent ABI v1
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wire-native-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: xulytiengviet/CDCABI
+          ref: 443f33981627ffd95cd4675f78af923c38a363af
+          path: external-cdcabi
+          persist-credentials: false
+      - name: Locked contract and external pinned native build
+        run: |
+          python tools/verify_agent_abi.py external-cdcabi
+          cc -shared -fPIC -O2 -Wall -Wextra -Werror -Iexternal-cdcabi/include external-cdcabi/src/cdcabi.c -o "${RUNNER_TEMP}/libcdcabi.so"
+          echo "CDCABI_LIBRARY=${RUNNER_TEMP}/libcdcabi.so" >> "$GITHUB_ENV"
+      - name: Native / Python / JavaScript parity, wire regressions
+        run: python -m unittest discover -s tests -p test_agent_abi.py -v
+      - name: Cold install from wheel outside checkout
+        run: |
+          python -m pip install wheel setuptools
+          python -m pip wheel --no-deps --no-build-isolation -w "${RUNNER_TEMP}/wheel" .
+          python -m venv "${RUNNER_TEMP}/smoke"
+          "${RUNNER_TEMP}/smoke/bin/python" -m pip install --no-deps "${RUNNER_TEMP}"/wheel/vcornlp-*.whl
+          cd "${RUNNER_TEMP}"
+          unset CDCABI_LIBRARY
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"vcornlp_crt_join","arguments":{"a":3,"b":26}}}' | smoke/bin/vcornlp-mcp > smoke.jsonl
+          python -c 'import json; a,b=map(json.loads,open("smoke.jsonl")); assert len(a["result"]["tools"])==13; assert json.loads(b["result"]["content"][0]["text"])["data"]==107'
+      - name: Explicit scope
+        run: echo "Local private data tests skipped by design; no hardware, external account, independent LTS or distribution-rights certification."

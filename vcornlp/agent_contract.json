@@ -1,0 +1,462 @@
+{
+  "schema": "vcornlp-agent-abi/1",
+  "wire_version": "1.0.0",
+  "release_status": "frozen-wire-contract; CDCABI external freeze remains candidate",
+  "author": "Long Ngo",
+  "source_commit": "acd318ddb1e8f63d75ab883e448516aa7c0e7a3c",
+  "cdcabi": {
+    "repo": "https://github.com/xulytiengviet/CDCABI",
+    "commit": "443f33981627ffd95cd4675f78af923c38a363af",
+    "legacy": 256,
+    "interface": 512,
+    "capabilities": 127,
+    "header_sha256": "624f18dfda492524c65586110523b5916cb099b23a1ebf883830749035caf0c1",
+    "upstream_contract_sha256": "e4f8f45595e35aebbdb5ee2f585c604d225222057f1be20db9e2fe71269a4efc",
+    "symbols": [
+      "cdc_abi_version",
+      "cdc_b27_encode",
+      "cdc_b27_decode",
+      "cdc_crt_split",
+      "cdc_crt_join",
+      "cdc_t5_size",
+      "cdc_t5_pack",
+      "cdc_t5_unpack",
+      "cdc_trit_dot_i8",
+      "cdc_t5_dot_i8",
+      "cdc_t5_matvec_i8",
+      "cdc_get_interface_version",
+      "cdc_get_capabilities",
+      "cdc_is_compatible",
+      "cdc_get_backend",
+      "cdc_tensor_nbytes",
+      "cdc_tensor_validate"
+    ],
+    "status": "upstream-candidate-not-lts"
+  },
+  "cvnss": {
+    "converter_sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
+    "algorithm": "5.0.0-audit-safe",
+    "distribution": "external authorized local converter; not vendored"
+  },
+  "limits": {
+    "message_bytes": 65536,
+    "vector_items": 4096,
+    "text_chars": 4096
+  },
+  "protocol_versions": [
+    "2024-11-05",
+    "2025-03-26",
+    "2025-06-18",
+    "2025-11-25",
+    "2026-07-28"
+  ],
+  "common_tools": [
+    {
+      "name": "vcornlp_abi",
+      "description": "Read frozen VCorNLP wire contract; identify pinned CDCABI interface, capabilities and converter.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vcornlp_corpus_status",
+      "description": "Read measured v0.4 corpus, FAQ, SDK and restoration statistics; not a live corpus query.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vcornlp_b27_encode",
+      "description": "Encode lowercase ASCII a-z and space into Base27 balanced trits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 1365,
+            "pattern": "^[a-z ]*$"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vcornlp_b27_decode",
+      "description": "Decode complete groups of three balanced trits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trits": {
+            "type": "array",
+            "maxItems": 4096,
+            "items": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        },
+        "required": [
+          "trits"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vcornlp_crt_split",
+      "description": "Split scalar 0..107 into mod 4 and mod 27 residues.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 107
+          }
+        },
+        "required": [
+          "x"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vcornlp_crt_join",
+      "description": "Join residues a mod 4 and b mod 27.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "b": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 26
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vcornlp_t5_pack",
+      "description": "Pack up to five balanced trits per byte; canonical -1 padding.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trits": {
+            "type": "array",
+            "maxItems": 4096,
+            "items": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        },
+        "required": [
+          "trits"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vcornlp_t5_unpack",
+      "description": "Decode canonical CDC-T5 bytes with explicit trit length.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bytes": {
+            "type": "array",
+            "maxItems": 820,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 242
+            }
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          }
+        },
+        "required": [
+          "bytes",
+          "n"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vcornlp_dot_i8",
+      "description": "Exact int8 activation and balanced trit dot product; equal lengths.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "array",
+            "maxItems": 4096,
+            "items": {
+              "type": "integer",
+              "minimum": -128,
+              "maximum": 127
+            }
+          },
+          "w": {
+            "type": "array",
+            "maxItems": 4096,
+            "items": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        },
+        "required": [
+          "x",
+          "w"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "local_tools": [
+    {
+      "name": "vcornlp_convert",
+      "description": "Local pinned CVNSS4.0 converter; requires VCORNLP_CONVERTER configured.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vcornlp_faq",
+      "description": "Local authored FAQ and arithmetic lookup. Not a general QA model. Requires VCORNLP_DB.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "cqn",
+              "cvnss"
+            ]
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vcornlp_restore",
+      "description": "Local statistical restoration with explicit abstentions; requires approved model file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "viterbi",
+              "unigram"
+            ]
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "vcornlp_annotation",
+      "description": "Local source-native token/POS/Chunk/NER/UD labels for a configured database occurrence ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "occurrence_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "occurrence_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "result_envelope": {
+    "success": [
+      "abi",
+      "data"
+    ],
+    "error": [
+      "abi",
+      "error"
+    ],
+    "error_codes": [
+      "INVALID_ARGUMENT",
+      "UNAVAILABLE",
+      "INCOMPATIBLE",
+      "INTERNAL"
+    ]
+  },
+  "stats": {
+    "snapshot": "2026-12-16",
+    "corpus_unique": 1005789,
+    "corpus_raw": 1146335,
+    "splits": {
+      "train": 957569,
+      "dev": 24238,
+      "test": 23982
+    },
+    "faq": 100,
+    "faq_exact_tests": 300,
+    "sdk_tests_v04": 25,
+    "test_sentences": 23933,
+    "full_unigram": 0.7219494269282477,
+    "full_viterbi": 0.9381242807303016,
+    "selective_test_sentences": 2000,
+    "selective_unigram": {
+      "accuracy": 0.9945120278057258,
+      "coverage": 0.19715795358231294,
+      "threshold": 4
+    },
+    "selective_viterbi": {
+      "accuracy": 0.9895177768696363,
+      "coverage": 0.8825491857969813,
+      "threshold": 3
+    },
+    "full_accuracy_gate_pass": false,
+    "source_reports": [
+      "reports/taskbank-v0.4-final.json",
+      "reports/faq100-v0.4.json",
+      "reports/restorer-v0.4.json"
+    ],
+    "data_policy": "Historical verified aggregate metrics only; local corpus/model not uploaded.",
+    "neural_lls_trained": false
+  },
+  "wire_sha256": "4422069e18a998b3e0523ba2e9fb2b99ccba95262acce4ee351e048de5fd111c"
+}

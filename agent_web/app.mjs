@@ -1,0 +1,17 @@
+import {makeCore} from "./core.mjs";
+const c=await (await fetch("./agent_contract.json")).json();
+const core=makeCore(c);
+document.getElementById("abiHash").textContent=c.wire_sha256;
+const q=document.getElementById("operation"),arg=document.getElementById("arg"),out=document.getElementById("result"),help=document.getElementById("help");
+const presets={
+vcornlp_b27_encode:{text:"abc "},vcornlp_b27_decode:{trits:[-1,-1,-1,-1,-1,0]},vcornlp_crt_split:{x:107},vcornlp_crt_join:{a:3,b:26},vcornlp_t5_pack:{trits:[1,0,-1,1,0]},vcornlp_t5_unpack:{bytes:[196],n:5},vcornlp_dot_i8:{x:[20,-10,4],w:[1,-1,0]},vcornlp_abi:{},vcornlp_corpus_status:{}};
+function invoke(){try{const r=core.call(q.value,JSON.parse(arg.value));out.textContent="$ "+q.value+"\n"+JSON.stringify(r,null,2)}catch(e){out.textContent="$ "+q.value+"\nERROR: "+e.message}}
+q.addEventListener("change",()=>{arg.value=JSON.stringify(presets[q.value],null,2);help.textContent=core.tools.find(x=>x.name===q.value).description;invoke()});document.getElementById("run").addEventListener("click",invoke);invoke();
+const tabs={
+pc:{title:"PC / Python SDK",body:"Clone repo và cài từ nguồn; không tải binary hay corpus tự động. Mở PowerShell hoặc terminal.",code:"git clone https://github.com/xulytiengviet/vcornlp.git\ncd vcornlp\npython -m pip install .\npython -m vcornlp.agent_mcp",extra:"Biến môi trường tùy chọn: CDCABI_LIBRARY, VCORNLP_DB, VCORNLP_CONVERTER, VCORNLP_MODEL. Chỉ cấu hình file cục bộ được cấp quyền."},
+claude:{title:"Claude / MCP stdio",body:"Thêm server stdio vào cấu hình MCP của client hỗ trợ. Cài SDK trước, trỏ command tới Python trong đúng môi trường.",code:JSON.stringify({mcpServers:{vcornlp:{command:"python",args:["-m","vcornlp.agent_mcp"]}}},null,2),extra:"Khởi động lại client; chọn công cụ vcornlp_abi để xác minh. Chưa thử Claude bằng tài khoản thật."},
+chatgpt:{title:"ChatGPT / Plugin riêng",body:"Site này cung cấp MCP cloud và plugin riêng của chủ sở hữu. Mở Plugins → Personal → Created by you, chọn VCorNLP và kết nối.",code:"vcornlp_abi\nvcornlp_corpus_status\nvcornlp_b27_encode",extra:"Cloud không chứa database FAQ, model hay converter local. Remote OAuth phụ thuộc Site và quyền truy cập."},
+deepseek:{title:"DeepSeek / Function calling bridge",body:"DeepSeek API nhận function tools; host chạy MCP local hoặc gọi AgentSDK, chuyển kết quả về model.",code:"python examples/deepseek_tools.py\n# Host imports specs() and execute(sdk, name, arguments)",extra:"Không cần key để xem schema. Muốn gọi model trực tiếp cần cấu hình API của chính bạn; chưa kiểm thử tài khoản thật."}};
+const panel=document.getElementById("installPanel");
+function tab(key){const v=tabs[key];panel.replaceChildren();const h=document.createElement("h3");h.textContent=v.title;const p=document.createElement("p");p.className="desc";p.textContent=v.body;const cb=document.createElement("div");cb.className="codebox";const pre=document.createElement("pre");pre.textContent=v.code;const button=document.createElement("button");button.className="copy";button.textContent="Copy";button.onclick=async()=>{try{await navigator.clipboard.writeText(v.code);button.textContent="Đã chép"}catch{button.textContent="Chọn văn bản"}};cb.append(pre,button);const extra=document.createElement("p");extra.className="small";extra.textContent=v.extra;panel.append(h,p,cb,extra);document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===key)))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));tab("pc");

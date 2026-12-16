@@ -1,5 +1,22 @@
 # VCorNLP — CVNSS4.0 Linguistic Data SDK
 
+
+## v0.5.0 | Frozen Agent Wire ABI 1.0.0 · Long Ngo
+
+- CDCABI pinned to `443f33981627ffd95cd4675f78af923c38a363af`: 17 C exports,
+  interface 0x0200, capabilities 0x7f. **CDCABI upstream remains a freeze candidate**;
+  VCorNLP freezes its own wire interface, not the upstream LTS.
+- Python SDK, local MCP stdio 13 tools, owner-private hosted MCP 9 common tools,
+  DeepSeek function-call bridge. No private corpus or native binaries are
+  redistributed in the SDK.
+- 35/35 local tests passed; 829 parity cases across C/Python/JS; 3 upstream C
+  tests passed; cold wheel installed and RPC smoke passed.
+- [Agent SDK / install](docs/AGENT-ABI.md) · [ABI lock](abi/LOCK.sha256) ·
+  [Audit](reports/agent-abi-v1-audit.json) ·
+  [Terminal site / private ChatGPT plugin](https://vcornlp-cdcabi-agent-sdk.kimphatngogia.chatgpt.site).
+- External platform end-to-end, independent LTS, and strict full >98% restoration remain unverified/unmet.
+
+
 **v0.4.0 | One-million-sentence gate PASS · Long Ngo · MIT SDK**
 
 - **1,005,789 usable unique source sentences** (1,146,335 raw occurrences;

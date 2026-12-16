@@ -104,17 +104,22 @@ CREATE TABLE import_batch(id TEXT PRIMARY KEY,source_id TEXT NOT NULL REFERENCES
 """
 
 class TaskBank:
-    def __init__(self,path,create=False):
+    def __init__(self,path,create=False,read_only=False):
         path=Path(path)
         if not path.is_file() and not create: raise FileNotFoundError(path)
-        self.db=sqlite3.connect(path);self.db.row_factory=sqlite3.Row
+        if read_only and create:raise ValueError('Read-only cannot create')
+        self.db=sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True) if read_only else sqlite3.connect(path);self.db.row_factory=sqlite3.Row
         self.db.execute("PRAGMA foreign_keys=ON");self.db.execute("PRAGMA busy_timeout=10000")
         if self.db.execute("PRAGMA user_version").fetchone()[0]==0 and create:
             self.db.executescript(SQL)
             self.db.executemany("INSERT INTO meta VALUES(?,?)",[("schema","2"),("converter_sha256",SHA256),("target_unique_sentences",str(TARGET))]);self.db.commit()
         if self.db.execute("PRAGMA user_version").fetchone()[0]!=2 or self.db.execute("SELECT value FROM meta WHERE key='converter_sha256'").fetchone()[0]!=SHA256: raise ValueError("Incompatible task bank")
-        self.db.execute("CREATE TABLE IF NOT EXISTS qa_release(stable_id TEXT PRIMARY KEY REFERENCES qa(stable_id),policy TEXT NOT NULL,reason TEXT NOT NULL) WITHOUT ROWID")
-        self.db.commit()
+        if read_only:
+            if not self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='qa_release'").fetchone():raise ValueError("Read-only task bank lacks qa_release; migrate explicitly")
+            self.db.execute("PRAGMA query_only=ON")
+        else:
+            self.db.execute("CREATE TABLE IF NOT EXISTS qa_release(stable_id TEXT PRIMARY KEY REFERENCES qa(stable_id),policy TEXT NOT NULL,reason TEXT NOT NULL) WITHOUT ROWID")
+            self.db.commit()
         self._conflicts_cache=None
     def release_general_fixtures(self):
         """Explicit local user waiver, preserving unverified provenance; never gold/public."""

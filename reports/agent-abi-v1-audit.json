@@ -1,0 +1,97 @@
+{
+  "release": "0.5.0",
+  "wire_abi": "1.0.0",
+  "author": "Long Ngo",
+  "date": "2026-12-16",
+  "wire_sha256": "4422069e18a998b3e0523ba2e9fb2b99ccba95262acce4ee351e048de5fd111c",
+  "upstream": {
+    "revision": "443f33981627ffd95cd4675f78af923c38a363af",
+    "status": "candidate-not-frozen; not LTS; distribution authorization pending",
+    "source_blob_matches": 3,
+    "native_export_symbols": {
+      "passed": 17,
+      "total": 17
+    },
+    "original_C_tests": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 13",
+    "python": "3.12.16",
+    "node": "24.24.0",
+    "cc": "GCC 14.2.0"
+  },
+  "tests": {
+    "sdk_and_private_local": {
+      "passed": 35,
+      "total": 35,
+      "skipped": 0,
+      "log": "test-v0.5.txt"
+    },
+    "cross_backend_parity": {
+      "passed": 829,
+      "total": 829,
+      "backends": [
+        "CDCABI C",
+        "Python reference",
+        "JavaScript reference"
+      ],
+      "cases": {
+        "base27": 27,
+        "crt108": 216,
+        "T5": 486,
+        "dot": 100
+      }
+    },
+    "cold_install": {
+      "passed": true,
+      "filename": "vcornlp-0.5.0-py3-none-any.whl",
+      "size_bytes": 43180,
+      "sha256": "2f362ee6c49f2d96448027a92e6ee17f1a1df97c177580a7db20a956f921aed2",
+      "outside_checkout": true,
+      "tools": 13,
+      "crt_join": 107
+    },
+    "worker_local": {
+      "pass": true,
+      "tools": 9,
+      "crt_join": 107,
+      "page_http_status": 200
+    }
+  },
+  "deployment": {
+    "status": "succeeded",
+    "source_commit": "f09d02ac144001e0c4086c1576b42ea1248160e5",
+    "site": "https://vcornlp-cdcabi-agent-sdk.kimphatngogia.chatgpt.site",
+    "endpoint": "https://vcornlp-cdcabi-agent-sdk.kimphatngogia.chatgpt.site/mcp",
+    "owner_only": true,
+    "plugin_id": "plugin_asdk_app_sites_7e738c2224f08191b91b430fa0ab25fc",
+    "plugin_account_installation": "platform reported already_installed",
+    "in_chat_tool_invocation": "NO_EVIDENCE; tool not exposed to current session"
+  },
+  "historical_v04": {
+    "unique_sentences": 1005789,
+    "faq_tests": {
+      "passed": 300,
+      "total": 300
+    },
+    "unigram": 0.7219494,
+    "context_viterbi": 0.9381243,
+    "strict_both_over_98": "FAIL",
+    "selective_viterbi": {
+      "accuracy": 0.989518,
+      "coverage": 0.882549
+    }
+  },
+  "pending": [
+    "Independent upstream LTS approval",
+    "CDCABI distribution authorization",
+    "Claude and DeepSeek account end-to-end invocation",
+    "Windows/macOS native, embedded hardware",
+    "Public registry publication",
+    "GitHub Actions result (workflow prepared)"
+  ],
+  "scope": "All test cases executed locally passed; no claim of 100% universal accuracy or external certification. No private data, licensed third-party converter or CDCABI binary is included in published source."
+}

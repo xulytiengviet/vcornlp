@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "policy": "Reference counts are not imported counts. No auto-download of restricted or uncertain data. Individual rights review before ingest; public-export rights are separate.",
+  "sources": [
+    {"id":"UD-Vietnamese-VTB","url":"https://github.com/UniversalDependencies/UD_Vietnamese-VTB","size_reported":3323,"unit":"sentences","license":"CC-BY-SA-4.0","labels":["WS","UPOS","XPOS","DEPREL"],"decision":"verified seed","actually_imported":3323},
+    {"id":"Vcorplus-20M","url":"https://github.com/xulytiengviet/Vcorplus/tree/main/data/v1","size_reported":980211,"unit":"sentences","license":"per record","labels":["WS (VnCoreNLP pseudo)"],"decision":"verify shard manifest and keep row attribution","actually_imported":1000},
+    {"id":"PAP_NER","url":"https://zenodo.org/records/18044019","size_reported":162801,"unit":"sentences","license":"CC-BY-4.0 per Vcorplus registry; verify official card and bytes","labels":["POS","CHUNK","NER"],"decision":"pending official files and split audit; use five-column tagged adapter","actually_imported":0},
+    {"id":"VLSP2013-WTK/POS; VTB-CHUNK; VLSP2016/2018-NER","url":"https://github.com/undertheseanlp/underthesea/blob/main/underthesea/datasets.yaml","license":"Close in dataset manifest","decision":"blocked pending explicit authorized files and terms","actually_imported":0},
+    {"id":"VNESEcorpus","url":"https://github.com/undertheseanlp/NLP-Vietnamese-progress/blob/master/tasks/resources.md","size_reported":650000,"unit":"sentences (estimate)","license":"Open in Underthesea manifest; actual terms unverified","labels":["raw"],"decision":"review before acquisition; no labels assumed","actually_imported":0},
+    {"id":"VNTQ-small","url":"https://github.com/undertheseanlp/NLP-Vietnamese-progress/blob/master/tasks/resources.md","size_reported":300000,"unit":"sentences (estimate)","license":"Open in manifest; actual terms unverified","decision":"review; possible overlap with big edition","actually_imported":0},
+    {"id":"VNTQ-big","url":"https://github.com/undertheseanlp/NLP-Vietnamese-progress/blob/master/tasks/resources.md","size_reported":1750000,"unit":"sentences (estimate)","license":"Open in manifest; actual terms unverified","decision":"review; avoid summing overlapping editions","actually_imported":0},
+    {"id":"NewsCategory","url":"https://huggingface.co/datasets/bkai-foundation-models/NewsCategory","size_reported":596524,"unit":"samples, not sentences","license":"not listed in secondary catalog","decision":"pending official terms/source review; category not NER","actually_imported":0},
+    {"id":"telexyz-data","url":"https://github.com/telexyz/data","size_reported":3500000000,"unit":"uncompressed bytes approximate","license":"mixed source rights unverified","decision":"reference-only; web and social PII review","actually_imported":0},
+    {"id":"telexyz-vi","url":"https://github.com/telexyz/vi","decision":"sampling/dedup methods reference; source terms individually","actually_imported":0},
+    {"id":"undertheseanlp-resources","url":"https://github.com/undertheseanlp/resources","license":"repo GPL-3.0; content terms separate","decision":"resource discovery; no blanket corpus approval","actually_imported":0},
+    {"id":"vndee-awesome","url":"https://github.com/vndee/awsome-vietnamese-nlp","decision":"discovery index only","actually_imported":0},
+    {"id":"NLP2026","url":"https://github.com/xulytiengviet/NLP2026","decision":"reference registry; no data ingested from index","actually_imported":0},
+    {"id":"Vietnamese-LLM-instruction-datasets","url":"https://github.com/Khang-9966/Vietnamese-LLM-instruction-datasets","decision":"instruction source discovery only; keep separate from gold NLP","actually_imported":0},
+    {"id":"binhvq-news-corpus","url":"https://github.com/binhvq/news-corpus","decision":"excluded: distribution withdrawn August 2026; MIT applies to historical code only","actually_imported":0},
+    {"id":"PhoNER_COVID19","url":"https://github.com/VinAIResearch/PhoNER_COVID19","decision":"excluded from redistribution; README research/education only, no original or modified redistribution","actually_imported":0}
+  ]
+}

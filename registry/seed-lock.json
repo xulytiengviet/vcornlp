@@ -1,0 +1,19 @@
+{
+ "ud_vtb":{
+  "commit":"fa7130860b65db9db342542c51dc57badd30fa9e",
+  "files":{
+   "train":{"path":"vi_vtb-ud-train.conllu","sha256":"1df180722db99b724f7368aca50597133bee28606de3394cd8d12a57da89978d","git_blob":"b9770becafcda80e7dd432151c19e65ed4fff852","sentences":1400,"tokens":20215},
+   "dev":{"path":"vi_vtb-ud-dev.conllu","sha256":"0b779257b9225575b3b30e15d64cc4ef9945a77f8cceb9f92d794b483a2752dd","git_blob":"aa3e2b59e85c8c54c28ea9f8da814f1368b63f80","sentences":1123,"tokens":26162},
+   "test":{"path":"vi_vtb-ud-test.conllu","sha256":"abc1b0ea98661bbb494a8c0da123ba2fe1a3ef71322c380fe66468884d9b4285","git_blob":"29cfccf7bc782829f77d039db5d906157a747ae6","sentences":800,"tokens":11692}
+  }
+ },
+ "vcorplus":{
+  "commit":"2ef9143d638cfe37521e3984d356a1a8cf7b27d9",
+  "path":"data/v1/validation/part-00001.jsonl.gz",
+  "git_blob":"d9dbb256a1bab1cc7410a239de6b42035068420c",
+  "sha256":"4eea1a85b6b2e5ee94ad870864d877f04c9cb3e96da8818d59b5bba9d0e4e5e5",
+  "jsonl_sha256":"707c4d722874d3d7e8f2d1eb8f09753ba23ff68e9cc9d6f80de9191aae625842",
+  "split":"validation","limit_sentences":1000,
+  "note":"First 1000 sentence records in locked shard, not random or representative."
+ }
+}

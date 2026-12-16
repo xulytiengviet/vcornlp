@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "bio_issue_sentences": 0,
+  "converter_sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
+  "counts": {
+    "source": 2,
+    "document": 3392,
+    "sentence": 4323,
+    "form": 12188,
+    "token": 81968,
+    "unit": 100663,
+    "label": 156,
+    "annotation": 174207,
+    "annotation_run": 2
+  },
+  "missing_labels": {
+    "CHUNK": 81968,
+    "DEPREL": 23899,
+    "NER": 81968,
+    "POS": 23899,
+    "XPOS": 23899
+  },
+  "split_counts": [
+    {
+      "split": "dev",
+      "sentences": 2123,
+      "tokens": 50061,
+      "units": 61833
+    },
+    {
+      "split": "test",
+      "sentences": 800,
+      "tokens": 11692,
+      "units": 13857
+    },
+    {
+      "split": "train",
+      "sentences": 1400,
+      "tokens": 20215,
+      "units": 24973
+    }
+  ],
+  "label_coverage": [
+    {
+      "task": "DEPREL",
+      "scheme": "UD-DEPREL-v2",
+      "kind": "converted-manual",
+      "labels": 58069,
+      "classes": 84
+    },
+    {
+      "task": "POS",
+      "scheme": "UD-UPOS-v2",
+      "kind": "converted-manual",
+      "labels": 58069,
+      "classes": 17
+    },
+    {
+      "task": "XPOS",
+      "scheme": "VTB-XPOS",
+      "kind": "converted-manual",
+      "labels": 58069,
+      "classes": 55
+    }
+  ],
+  "unique_token_forms": 10309,
+  "unique_unit_forms": 6168,
+  "boundary_kinds": [
+    {
+      "boundary_kind": "converted-manual",
+      "sentences": 3323,
+      "tokens": 58069
+    },
+    {
+      "boundary_kind": "pseudo",
+      "sentences": 1000,
+      "tokens": 23899
+    }
+  ],
+  "collision_codes": 65,
+  "noncanonical_forms": 662,
+  "ambiguous_forms": 1982,
+  "split_conflicts": [
+    {
+      "view": "CQN",
+      "hashes": 4
+    },
+    {
+      "view": "CVNSS",
+      "hashes": 4
+    }
+  ],
+  "offsets_missing": 0,
+  "bad_span_count": 0,
+  "count_mismatches": 0,
+  "foreign_key_violations": 0,
+  "integrity_check": "ok",
+  "structural_pass": true
+}

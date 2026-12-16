@@ -1,0 +1,7 @@
+{
+  "POS": {"scheme":"UD-UPOS-v2","kinds":["converted-manual","gold"]},
+  "XPOS":{"scheme":"VTB-XPOS","kinds":["converted-manual","gold"]},
+  "DEPREL":{"scheme":"UD-DEPREL-v2","kinds":["converted-manual","gold"]},
+  "CHUNK":{"scheme":"UTS-CHUNK-IOB2","kinds":["pseudo"]},
+  "NER":{"scheme":"UTS-NER-IOB2","kinds":["pseudo"]}
+}

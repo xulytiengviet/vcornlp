@@ -1,0 +1,17 @@
+{
+  "source": {
+    "id": "ud-vietnamese-vtb@fa713086",
+    "version": "fa7130860b65db9db342542c51dc57badd30fa9e",
+    "url": "https://github.com/UniversalDependencies/UD_Vietnamese-VTB/tree/fa7130860b65db9db342542c51dc57badd30fa9e",
+    "attribution": "UD Vietnamese-VTB; Nguyễn Thị Lương; Hà Mỹ Linh; Lê Hồng Phương; Nguyễn Thị Minh Huyền; Nguyen et al. (2009) ACL W09-3035",
+    "license": "CC-BY-SA-4.0",
+    "rights_evidence": "Upstream README.md machine-readable data license and LICENSE.txt: https://github.com/UniversalDependencies/UD_Vietnamese-VTB/blob/fa7130860b65db9db342542c51dc57badd30fa9e/README.md",
+    "approval": "approved-redistribution"
+  },
+  "run": {
+    "kind": "converted-manual",
+    "producer": "UD Vietnamese-VTB",
+    "version": "fa7130860b65db9db342542c51dc57badd30fa9e",
+    "description": "UD UPOS/dependencies converted from manual; XPOS manual native; Chunk and NER not supplied."
+  }
+}

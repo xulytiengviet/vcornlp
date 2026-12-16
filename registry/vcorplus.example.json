@@ -1,0 +1,17 @@
+{
+  "source": {
+    "id": "vcorplus-20m@1.0.0",
+    "version": "1.0.0",
+    "url": "https://github.com/xulytiengviet/Vcorplus/tree/main/data/v1",
+    "attribution": "Dai-Long Ngo-Hoàng (Long Ngo); individual attribution in each source record.",
+    "license": "mixed",
+    "rights_evidence": "Vcorplus corpus20/DATASET.md and sources.lock.json; record-specific original licenses; operator must verify hashes and terms",
+    "approval": "approved-local"
+  },
+  "run": {
+    "kind": "pseudo",
+    "producer": "VnCoreNLP RDRsegmenter via Vcorplus",
+    "version": "1.2 / Vcorplus 1.0.0",
+    "description": "Word boundaries only; POS, Chunk and NER absent; use independent teacher annotation when authorized."
+  }
+}

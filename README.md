@@ -1,5 +1,7 @@
 # VCorNLP — CVNSS4.0 Linguistic Data SDK
 
+**[Trang chính thức — terminal, cài đặt và MCP](https://xulytiengviet.github.io/vcornlp/)**
+
 
 ## v0.5.0 | Frozen Agent Wire ABI 1.0.0 · Long Ngo
 

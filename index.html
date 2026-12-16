@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>VCorNLP · CVNSS4.0 / CDCABI Agent SDK</title>
+<meta name="description" content="VCorNLP v0.5.0: SDK dữ liệu NLP tiếng Việt, Wire ABI 1.0.0, CVNSS4.0, CDCABI và MCP. Tài liệu, cài đặt, terminal tương tác, kiểm toán.">
+<link rel="canonical" href="https://xulytiengviet.github.io/vcornlp/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./agent_web/pages.css">
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header><nav aria-label="Điều hướng chính">
+<a class="logo" href="#main">VCorNLP<span class="muted">_</span></a>
+<div class="navlinks"><a href="#terminal">Terminal</a><a href="#install">Cài đặt</a><a href="#agents">MCP</a><a href="#data">Dữ liệu</a><a href="#audit">Kiểm toán</a><a href="https://github.com/xulytiengviet/vcornlp">GitHub ↗</a></div>
+</nav></header>
+<main id="main" class="wrap">
+<section class="hero">
+<div><div class="eyebrow">v0.5.0 / WIRE ABI 1.0.0 / MIT SDK</div>
+<h1>VCorNLP<span>CDCABI Agent SDK</span></h1>
+<p class="lead">Lõi dữ liệu NLP tiếng Việt chuẩn hóa CVNSS4.0. Một SDK, một hợp đồng ABI, dùng chung cho Base27, tam phân, AI Agent và mô hình LLS tương lai.</p>
+<div class="actions"><a class="button" href="#install">Bắt đầu cài đặt</a><a class="button secondary" href="#terminal">Thử lệnh</a><a class="button secondary" href="https://github.com/xulytiengviet/vcornlp">Mã nguồn ↗</a></div></div>
+<div class="terminal" aria-label="Trạng thái kỹ thuật">
+<div class="terminal-title"><span class="dots">● ● ●</span> vcornlp / status <span>READ ONLY</span></div>
+<div class="terminal-body"><span class="prompt">C:\VCorNLP&gt; vcornlp-mcp</span>
+sdk        <span class="ok">0.5.0</span>
+wire       <span class="ok">1.0.0 / FROZEN</span>
+cdcabi     0x0200 / 0x7F
+native     17 exports / candidate
+profile    reference | native
+
+<span class="prompt">&gt; audit --release</span>
+SDK tests  <span class="ok">35 / 35 PASS</span>
+parity     <span class="ok">829 / 829 PASS</span>
+CI         <span class="ok">SUCCESS</span>
+plugin     <span class="ok">RPC 107 VERIFIED</span>
+LTS        independent review pending
+<span class="prompt">_</span></div></div>
+</section>
+<section class="stats" aria-label="Số liệu nghiệm thu">
+<div class="stat"><strong>1.005.789</strong><span>Câu nguồn duy nhất v0.4</span></div>
+<div class="stat"><strong>100</strong><span>FAQ local · 300/300 test</span></div>
+<div class="stat"><strong>43,18 KB</strong><span>Wheel SDK, không gồm dữ liệu</span></div>
+<div class="stat"><strong>9 + 4</strong><span>Tools chung và NLP local</span></div>
+</section>
+<section class="section" id="architecture">
+<h2>Kiến trúc</h2><p class="desc">Hợp đồng wire đóng băng tên lệnh, schema JSON, kết quả và mã lỗi. CDCABI thượng nguồn vẫn là ứng viên LTS; chỉ lớp wire VCorNLP được khóa.</p>
+<div class="pipeline"><div><strong>Agent AI</strong><span>Claude · ChatGPT · DeepSeek host</span></div><div><strong>MCP / SDK</strong><span>JSON-RPC · Python · stdio</span></div><div><strong>CDCABI</strong><span>Base27 · CRT108 · T5 · dot i8</span></div><div><strong>VCorNLP</strong><span>CVNSS4.0 · FAQ · nhãn · phục hồi dấu</span></div></div>
+<div class="split"><div class="panel"><h3>9 tool chung</h3><p class="desc">Chạy trong trình duyệt, SDK local hoặc MCP cloud riêng của chủ sở hữu. Thống kê corpus là snapshot, không phải truy vấn trực tiếp kho dữ liệu.</p></div><div class="panel"><h3>4 tool NLP local</h3><p class="desc">Chuyển CVNSS4.0, tra cứu FAQ, phục hồi dấu và truy xuất nhãn nguồn. Cần file DB, converter hoặc model được cấp quyền.</p></div></div>
+<p class="hash">WIRE SHA-256: <span id="abiHash">4422069e18a998b3e0523ba2e9fb2b99ccba95262acce4ee351e048de5fd111c</span></p>
+<div class="inline-nav"><a href="./vcornlp/agent_contract.json">JSON contract</a><a href="./abi/LOCK.sha256">ABI lock</a><a href="https://github.com/xulytiengviet/CDCABI/blob/main/docs/VCORNLP-AGENT.md">CDCABI integration</a></div>
+</section>
+<section class="section" id="terminal">
+<h2>Terminal tương tác</h2><p class="desc">Thực thi phép toán thật bằng portable reference JavaScript đã kiểm thử đối chiếu. Đối số chỉ xử lý trong trình duyệt; không gọi máy chủ NLP.</p>
+<div class="split"><div class="panel inputs">
+<label for="operation">Lệnh</label><select id="operation"><option value="vcornlp_b27_encode">b27_encode</option><option value="vcornlp_b27_decode">b27_decode</option><option value="vcornlp_crt_split">crt_split</option><option value="vcornlp_crt_join" selected>crt_join</option><option value="vcornlp_t5_pack">t5_pack</option><option value="vcornlp_t5_unpack">t5_unpack</option><option value="vcornlp_dot_i8">dot_i8</option><option value="vcornlp_abi">abi</option><option value="vcornlp_corpus_status">corpus_status</option></select>
+<label for="arg">Đối số JSON</label><textarea id="arg" spellcheck="false">{"a":3,"b":26}</textarea>
+<div class="actions" style="margin-top:15px"><button id="run" type="button" class="button">Chạy lệnh</button><button id="reset" type="button" class="button secondary">Mẫu mặc định</button></div><p class="small" id="help">Ghép hai phần dư modulo 4 và 27.</p>
+</div><div class="terminal"><div class="terminal-title"><span class="dots">● ● ●</span> stdout <span>JSON</span></div><div id="result" class="terminal-body results" role="status" aria-live="polite">Đang nạp hợp đồng…</div></div></div>
+<noscript><p class="note">Bật JavaScript để chạy terminal; tài liệu cài đặt vẫn đọc được.</p></noscript>
+</section>
+<section class="section" id="install">
+<h2>Cài đặt SDK</h2><p class="desc">Python 3.11+; Git để lấy mã nguồn, Node.js chỉ khi chạy converter CVNSS4.0. Không yêu cầu GPU, tài khoản registry hoặc API key cho SDK local.</p>
+<div class="install-tabs" role="tablist" aria-label="Hệ điều hành"><button type="button" id="os-windows" role="tab" aria-selected="true" aria-controls="os-panel" data-os="windows">Windows / PowerShell</button><button type="button" id="os-linux" role="tab" aria-selected="false" aria-controls="os-panel" data-os="linux">Linux / macOS</button></div>
+<div id="os-panel" role="tabpanel" aria-labelledby="os-windows" class="panel">
+<h3 id="os-title">Windows · cài môi trường độc lập</h3>
+<div class="codebox"><pre id="os-code">git clone https://github.com/xulytiengviet/vcornlp.git
+cd vcornlp
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\python.exe -c "from vcornlp.agent_sdk import AgentSDK; print(AgentSDK().call('vcornlp_crt_join', {'a':3,'b':26}))"</pre><button type="button" class="copy" data-copy="os-code">Copy</button></div>
+<p class="small" id="os-hint">Dòng kiểm tra trả về data: 107. Không cần thay đổi chính sách chạy script PowerShell.</p></div>
+<div class="subsection install-grid">
+<div class="panel"><h3>01 / Python SDK trực tiếp</h3><div class="codebox"><pre id="python-example">from vcornlp.agent_sdk import AgentSDK
+sdk = AgentSDK()
+print(sdk.call("vcornlp_crt_join",
+               {"a": 3, "b": 26}))</pre><button type="button" class="copy" data-copy="python-example">Copy</button></div><p class="small">API trả envelope gồm abi và data.</p></div>
+<div class="panel"><h3>02 / MCP stdio local</h3><div class="codebox"><pre id="stdio-example">vcornlp-mcp
+# Hoặc:
+python -m vcornlp.agent_mcp</pre><button type="button" class="copy" data-copy="stdio-example">Copy</button></div><p class="small">Khởi động từ môi trường đã cài. MCP chờ JSON-RPC trên stdin, không phải cửa sổ chatbot.</p></div>
+</div>
+<div class="subsection"><h3>03 / Kiểm thử JSON-RPC</h3><p class="desc">Gửi từng dòng sau qua MCP client hoặc stdin của server; tools/list ở local trả 13 tool schemas.</p>
+<div class="codebox"><pre id="rpc-example">{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"vcornlp_crt_join","arguments":{"a":3,"b":26}}}</pre><button type="button" class="copy" data-copy="rpc-example">Copy</button></div>
+<p class="small">Kết quả lần gọi số 3 chứa data = 107. Dừng server stdio bằng Ctrl+C khi thử thủ công.</p>
+</div>
+<details><summary>04 / Backend CDCABI native (tùy chọn)</summary><p>SDK dùng Python reference mặc định. Nếu cấu hình CDCABI_LIBRARY, SDK kiểm tra 17 ký hiệu xuất, interface 0x0200 và capabilities 0x7F; cấu hình sai sẽ dừng thay vì âm thầm chuyển backend. Chỉ dùng binary được cấp quyền.</p><div class="codebox"><pre id="native-example">git clone https://github.com/xulytiengviet/CDCABI.git
+cd CDCABI
+git checkout 443f33981627ffd95cd4675f78af923c38a363af
+# Linux: build native library locally (requires C compiler)
+cc -shared -fPIC -O2 -Wall -Wextra -Werror -Iinclude src/cdcabi.c -o libcdcabi.so
+export CDCABI_LIBRARY="$(pwd)/libcdcabi.so"</pre><button type="button" class="copy" data-copy="native-example">Copy</button></div><p class="small">Cần quyền sử dụng mã nguồn/binary CDCABI. Native Linux đã kiểm thử; Windows, macOS và thiết bị nhúng chưa nghiệm thu. <a href="https://github.com/xulytiengviet/CDCABI">Xem CDCABI</a>.</p></details>
+</section>
+<section class="section" id="agents">
+<h2>Kết nối AI Agent</h2><p class="desc">Dùng chung wire ABI. MCP cloud là server riêng tư, không chạy trên GitHub Pages. Trang này công khai tài liệu và demo toán học, không chứa khóa API hay dữ liệu riêng.</p>
+<div class="install-tabs" role="tablist" aria-label="AI Agent"><button type="button" id="agent-chatgpt" role="tab" aria-selected="true" aria-controls="agent-panel" data-agent="chatgpt">ChatGPT</button><button type="button" id="agent-claude" role="tab" aria-selected="false" aria-controls="agent-panel" data-agent="claude">Claude</button><button type="button" id="agent-deepseek" role="tab" aria-selected="false" aria-controls="agent-panel" data-agent="deepseek">DeepSeek</button></div>
+<div id="agent-panel" class="panel" role="tabpanel" aria-labelledby="agent-chatgpt"><h3 id="agent-title">ChatGPT · plugin riêng</h3><p id="agent-intro" class="desc">Mở plugin VCorNLP | CDCABI Agent SDK trong tài khoản được cấp quyền. Kết nối plugin và gọi vcornlp_abi hoặc vcornlp_crt_join để xác minh.</p><div class="codebox"><pre id="agent-code">https://vcornlp-cdcabi-agent-sdk.kimphatngogia.chatgpt.site/mcp</pre><button type="button" class="copy" data-copy="agent-code">Copy</button></div><p class="small" id="agent-note">Đã kiểm thử thực tế từ ChatGPT: vcornlp_abi và vcornlp_crt_join(a=3,b=26) → 107. MCP cloud chỉ có 9 tool chung.</p></div>
+<div class="inline-nav" style="margin-top:14px"><a href="https://vcornlp-cdcabi-agent-sdk.kimphatngogia.chatgpt.site">Trang MCP riêng (cần quyền truy cập) ↗</a><a href="https://github.com/xulytiengviet/vcornlp/blob/main/docs/AGENT-ABI.md">Tài liệu chi tiết ↗</a></div>
+<details class="subsection"><summary>Danh mục 13 công cụ và tham số</summary><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Tool (prefix vcornlp_)</th><th>Đối số / nghiệp vụ</th><th>Profile</th></tr></thead><tbody id="tool-table">
+<tr><td><code>abi</code></td><td>{} · thông tin ABI</td><td>Chung</td></tr>
+<tr><td><code>corpus_status</code></td><td>{} · snapshot thống kê</td><td>Chung</td></tr>
+<tr><td><code>b27_encode</code></td><td>text · mã hóa ASCII a–z và space</td><td>Chung</td></tr>
+<tr><td><code>b27_decode</code></td><td>trits · giải mã nhóm ba trit</td><td>Chung</td></tr>
+<tr><td><code>crt_split</code></td><td>x · modulo 4, modulo 27</td><td>Chung</td></tr>
+<tr><td><code>crt_join</code></td><td>a, b · hợp nhất CRT108</td><td>Chung</td></tr>
+<tr><td><code>t5_pack</code></td><td>trits · đóng gói 5 trit/byte</td><td>Chung</td></tr>
+<tr><td><code>t5_unpack</code></td><td>bytes, n · giải nén canonical</td><td>Chung</td></tr>
+<tr><td><code>dot_i8</code></td><td>x, w · tích vô hướng INT8 × trit</td><td>Chung</td></tr>
+<tr><td><code>convert</code></td><td>text · converter pin SHA-256</td><td>Local</td></tr>
+<tr><td><code>faq</code></td><td>question, mode · tra cứu FAQ</td><td>Local</td></tr>
+<tr><td><code>restore</code></td><td>text, mode, threshold · phục hồi dấu</td><td>Local</td></tr>
+<tr><td><code>annotation</code></td><td>occurrence_id · nhãn nguồn</td><td>Local</td></tr>
+</tbody></table></div></details>
+</section>
+<section class="section" id="data">
+<h2>Dữ liệu và NLP local</h2><p class="desc">Giữ dữ liệu nguồn, CQN/CVNSS, ranh giới token, POS/XPOS, Chunk, NER, UD và provenance. Không tự sinh nhãn gold cho câu chưa có nhãn.</p>
+<div class="split"><div class="panel"><h3>Corpus công khai đã kiểm toán</h3><p><strong>40.618.601 bytes</strong> · chỉ PAP_NER và UD-VTB. File ZIP đã kiểm tra roundtrip và SQLite integrity.</p><a class="button secondary" href="https://drive.google.com/file/d/19npHEcxw2zBAQuVxgH8kx6AmhR5TAghJ/view">Tải tập con công khai ↗</a><p class="hash">SHA-256: 28eb6a3011a8880e006bb60c7cf1326966dc4dcbd2723dacf0308259c05b1473</p><p class="small">Tập con không bao gồm toàn bộ 1 triệu câu, FAQ local hoặc model. Kiểm tra giấy phép từng nguồn trước khi tái sử dụng.</p></div>
+<div class="panel"><h3>Runtime local đầy đủ</h3><p>1.005.789 câu duy nhất; database nén zstd 624.371.744 bytes. Model thống kê v0.4, FAQ và dữ liệu giới hạn quyền cung cấp riêng cho người có quyền.</p><p class="note">Không tải tự động hoặc phát hành công khai database đầy đủ, converter, model hay dữ liệu bị hạn chế quyền.</p><a href="https://github.com/xulytiengviet/vcornlp/blob/main/docs/DATA-RIGHTS.md">Quyền dữ liệu và nguồn ↗</a></div></div>
+<div class="subsection"><h3>Cấu hình đường dẫn cục bộ</h3><div class="tablewrap"><table><thead><tr><th>Biến môi trường</th><th>File cần có</th></tr></thead><tbody><tr><td><code>CDCABI_LIBRARY</code></td><td>DLL/.so/.dylib từ revision được pin; tùy chọn</td></tr><tr><td><code>VCORNLP_DB</code></td><td>SQLite task bank tương thích, read-only</td></tr><tr><td><code>VCORNLP_CONVERTER</code></td><td>Converter CVNSS4.0 đúng pin SHA-256; Node.js</td></tr><tr><td><code>VCORNLP_MODEL</code></td><td>Model context-v4.json.gz đúng pin SHA-256</td></tr></tbody></table></div>
+<div class="codebox"><pre id="local-env">$env:VCORNLP_DB = "C:\data\tasks-v4.sqlite"
+$env:VCORNLP_CONVERTER = "C:\data\converter.js"
+$env:VCORNLP_MODEL = "C:\data\context-v4.json.gz"
+.\.venv\Scripts\python.exe -m vcornlp.agent_mcp</pre><button type="button" class="copy" data-copy="local-env">Copy</button></div>
+<p class="small">Ví dụ PowerShell. Thay đường dẫn bằng file được cấp quyền thực tế; các tool chưa cấu hình trả UNAVAILABLE. Không nhận đường dẫn từ đối số MCP.</p>
+</div>
+<div class="subsection"><h3>Ví dụ hỏi đáp, phục hồi dấu, truy xuất nhãn</h3><div class="codebox"><pre id="nlp-example">from vcornlp.agent_sdk import AgentSDK
+sdk = AgentSDK()
+print(sdk.call("vcornlp_faq",
+    {"question": "Thu do cua Viet Nam la thanh pho nao?"}))
+print(sdk.call("vcornlp_restore",
+    {"text": "Toi yeu tieng Viet.", "mode":"viterbi", "threshold":3}))
+print(sdk.call("vcornlp_convert", {"text":"Tiếng Việt"}))
+# occurrence_id phải tồn tại trong DB
+print(sdk.call("vcornlp_annotation", {"occurrence_id":1}))</pre><button type="button" class="copy" data-copy="nlp-example">Copy</button></div>
+<p class="note">FAQ là tra cứu bộ câu hỏi và số học đã chuẩn bị, không phải AI trả lời mọi câu hỏi. Restore có thể từ chối khi thiếu độ tin cậy. Annotation chỉ lấy nhãn gốc có sẵn.</p></div>
+<div class="inline-nav"><a href="https://github.com/xulytiengviet/vcornlp/blob/main/docs/QA-RESTORE-1M.md">Pipeline 1M câu</a><a href="https://github.com/xulytiengviet/vcornlp/blob/main/docs/SCHEMA.md">Schema SQLite</a><a href="./reports/storage-v0.4.json">Audit dung lượng</a><a href="https://github.com/xulytiengviet/vcornlp/blob/main/README.md">Quy trình tái lập đầy đủ</a></div>
+</section>
+<section class="section" id="audit">
+<h2>Kiểm toán kỹ thuật</h2><p class="desc">Các tỷ lệ 100% áp dụng cho tập kiểm thử được thực thi, không phải độ chính xác NLP tổng quát hoặc chứng nhận LTS.</p>
+<div class="tablewrap"><table><thead><tr><th>Hạng mục</th><th>Bằng chứng</th><th>Kết quả</th></tr></thead><tbody>
+<tr><td>SDK &amp; private local</td><td><a href="./reports/test-v0.5.txt">35/35 test, 0 skip</a></td><td><span class="pill">PASS</span></td></tr>
+<tr><td>Parity C / Python / JS</td><td>829/829 · 27 Base27 + 216 CRT + 486 T5 + 100 dot</td><td><span class="pill">PASS</span></td></tr>
+<tr><td>CDCABI native Linux</td><td>17/17 exports; 3/3 C tests</td><td><span class="pill">PASS</span></td></tr>
+<tr><td>Cold install</td><td>Wheel 43.180 bytes, 13 tools, CRT = 107</td><td><span class="pill">PASS</span></td></tr>
+<tr><td>GitHub Actions</td><td><a href="https://github.com/xulytiengviet/vcornlp/actions/runs/49739468340">Agent ABI v1 · run #1</a></td><td><span class="pill">SUCCESS</span></td></tr>
+<tr><td>Plugin ChatGPT</td><td>Gọi ABI và CRT from ChatGPT · 107</td><td><span class="pill">PASS</span></td></tr>
+<tr><td>FAQ v0.4</td><td><a href="./reports/faq100-v0.4.json">300/300 kiểm thử 3 biểu diễn</a></td><td><span class="pill">PASS</span></td></tr>
+<tr><td>Unigram · full test</td><td>72,19% trên 661.261 đơn vị từ</td><td><span class="pill">CHƯA 98%</span></td></tr>
+<tr><td>Context Viterbi · full test</td><td>93,81% trên 661.261 đơn vị từ</td><td><span class="pill">CHƯA 98%</span></td></tr>
+<tr><td>Viterbi chọn lọc</td><td>98,95% chính xác / 88,25% coverage; mẫu 2.000 câu</td><td><span class="pill">CÓ ĐIỀU KIỆN</span></td></tr>
+<tr><td>Native LTS, thiết bị &amp; quyền</td><td>Audit độc lập, Windows/macOS/embedded, quyền CDCABI còn chờ</td><td><span class="pill">PENDING</span></td></tr>
+<tr><td>Claude / DeepSeek</td><td>stdio / bridge có sẵn; tài khoản thực chưa kiểm thử</td><td><span class="pill">UNVERIFIED</span></td></tr>
+</tbody></table></div>
+<div class="inline-nav" style="margin-top:12px"><a href="./reports/agent-abi-v1-audit.json">Audit ABI chính thức</a><a href="./reports/restorer-v0.4.json">Benchmark dấu</a><a href="./reports/public-pages-v0.5.json">Kiểm tra plugin bổ sung</a></div>
+<div class="subsection split"><div class="panel"><h3>Ưu điểm</h3><ul class="list"><li>Wire ABI cố định, có fingerprint và kiểm thử tương đương.</li><li>Nhẹ, dùng chung reference/native, không cần GPU.</li><li>SQLite read-only đối với Agent, luôn giữ provenance.</li><li>Triển khai browser, Python và host MCP theo cùng hợp đồng.</li></ul></div><div class="panel"><h3>Hạn chế</h3><ul class="list"><li>Cloud không phục vụ kho NLP local đầy đủ.</li><li>CVNSS không bảo đảm ánh xạ một-một; cần sidecar CQN.</li><li>98% full-test chưa đạt; chưa có LLS neural chuyên sâu.</li><li>Cần audit LTS và thử nghiệm đa nền tảng độc lập.</li></ul></div></div>
+</section>
+<section class="section" id="applications">
+<h2>Ứng dụng</h2><div class="flow"><div class="panel"><h3>NLP tiếng Việt</h3><p class="desc">Chuẩn hóa văn bản, phục hồi dấu, truy xuất nhãn và FAQ nội bộ từ dữ liệu được cấp quyền.</p></div><div class="panel"><h3>LLS / Tiny AI</h3><p class="desc">Xây bộ dữ liệu học, vocabulary, token masks và phép toán Base27 trước huấn luyện mô hình nhỏ.</p></div><div class="panel"><h3>Agent AI &amp; SDK</h3><p class="desc">Xác minh ABI, thực thi các phép toán xác định và tái sử dụng trong ViIDE, ViCore, TritLang.</p></div></div>
+<div class="subsection"><h3>Xử lý sự cố</h3>
+<details><summary>ImportError: No module named vcornlp</summary><p>Kiểm tra Python từ đúng môi trường .venv và chạy pip install . tại thư mục chứa pyproject.toml.</p></details>
+<details><summary>MCP hiện cửa sổ trống</summary><p>Đây là stdio server, đang chờ JSON-RPC. Kết nối bằng client hỗ trợ MCP hoặc gửi từng dòng JSON ở phần kiểm thử.</p></details>
+<details><summary>UNAVAILABLE hoặc sai ABI</summary><p>Kiểm tra biến môi trường, pin SHA-256, quyền file, phiên bản model và native library. Lỗi discovery của native được xử lý fail-closed, không tự giả lập kết quả.</p></details>
+<details><summary>Không truy cập được MCP cloud</summary><p>Địa chỉ cloud là plugin riêng, cần tài khoản được cấp quyền. Trang GitHub Pages không thay thế endpoint và vẫn cho phép thử 9 lệnh common trực tiếp trong browser.</p></details>
+</div></section>
+<footer class="footer">Dai-Long Ngo-Hoàng (Long Ngo) · 2026 · MIT cho mã SDK gốc<br> <a href="https://github.com/xulytiengviet/vcornlp">VCorNLP</a> · <a href="https://github.com/xulytiengviet/CDCABI">CDCABI</a> · <a href="https://github.com/xulytiengviet/vcornlp/blob/main/LICENSE">MIT License</a> · <a href="#main">Về đầu trang ↑</a><br><span class="small">Dữ liệu, model và converter có quyền riêng; không được cấp phép MIT theo mã SDK.</span></footer>
+</main>
+<script type="module" src="./agent_web/pages.mjs"></script>
+</body>
+</html>

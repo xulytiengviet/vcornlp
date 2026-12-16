@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-16",
+  "release": "0.5.0",
+  "scope": "Supplementary live ChatGPT plugin and previous release CI verification; does not modify frozen wire or historical audit.",
+  "plugin": {
+    "profile": "cloud",
+    "abi": "vcornlp-agent-abi/1",
+    "wire_sha256": "4422069e18a998b3e0523ba2e9fb2b99ccba95262acce4ee351e048de5fd111c",
+    "vcornlp_abi": "PASS",
+    "vcornlp_crt_join": {"arguments": {"a": 3, "b": 26}, "actual_data": 107, "status": "PASS"},
+    "note": "Two successful calls observed through installed ChatGPT plugin in current session. No Claude or DeepSeek account test implied."
+  },
+  "ci": {"commit": "83c314005e0d0ca1c060fc8dd30c58678dd6296a", "run_id": 49739468340, "conclusion": "success"}
+}

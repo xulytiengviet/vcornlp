@@ -1,5 +1,12 @@
 # VCorNLP — CVNSS4.0 Linguistic Data SDK
 
+**v0.3.0 | 600k source-corpus gate + Context Viterbi**
+
+- 81/81 VCorplus shards acquired and SHA-256 verified; 980,211 upstream source occurrences before deduplication.
+- Strict Unigram ceiling on the original test: 78.50%; no false >90% claim.
+- Contextual Viterbi and explicit local QA waiver for the 26 authored general fixtures; no gold relabeling.
+- [Methods, source review, reproduction](docs/RESTORE-60PCT.md) · [Unigram diagnostic](reports/unigram-ceiling-v0.3.json).
+
 **v0.2.0 | TaskBank QA + phục hồi dấu (2026-12-16)**
 
 - 42.910 câu nguồn duy nhất đủ điều kiện xuất, 1.190 XQuAD QA chỉ đánh giá, 200 QA số học kiểm chứng tự động; 26 QA phổ thông chờ duyệt.

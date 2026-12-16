@@ -1,0 +1,8 @@
+{
+  "units": 11973,
+  "aligned_units": 11973,
+  "oracle_correct_upper_bound": 9399,
+  "oracle_accuracy_upper_bound": 0.7850162866449512,
+  "ambiguous_plain_surfaces": 435,
+  "diagnostic_only": true
+}

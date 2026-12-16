@@ -13,6 +13,7 @@ def main():
     p.add_argument("--db",required=True)
     sub=p.add_subparsers(dest="cmd",required=True)
     sub.add_parser("init")
+    sub.add_parser("release-general-fixtures")
     imp=sub.add_parser("import")
     imp.add_argument("input");imp.add_argument("--format",choices=["vcorplus","conllu","squad","qa-jsonl","sentence-jsonl"],required=True)
     imp.add_argument("--split",choices=["train","dev","validation","test"],required=True)
@@ -28,7 +29,9 @@ def main():
         with TaskBank(a.db,create=True):emit({"schema":2,"status":"created"})
         return
     with TaskBank(a.db) as b:
-        if a.cmd=="import":
+        if a.cmd=="release-general-fixtures":
+            emit({"released":b.release_general_fixtures(),"policy":"local-user-waiver","gold":False})
+        elif a.cmd=="import":
             if sha256_file(a.input)!=a.sha256:p.error("Input SHA mismatch")
             src=json.loads(Path(a.source).read_text(encoding="utf-8"))
             is_qa=a.format in {"squad","qa-jsonl"}

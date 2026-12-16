@@ -113,6 +113,19 @@ class TaskBank:
             self.db.executescript(SQL)
             self.db.executemany("INSERT INTO meta VALUES(?,?)",[("schema","2"),("converter_sha256",SHA256),("target_unique_sentences",str(TARGET))]);self.db.commit()
         if self.db.execute("PRAGMA user_version").fetchone()[0]!=2 or self.db.execute("SELECT value FROM meta WHERE key='converter_sha256'").fetchone()[0]!=SHA256: raise ValueError("Incompatible task bank")
+        self.db.execute("CREATE TABLE IF NOT EXISTS qa_release(stable_id TEXT PRIMARY KEY REFERENCES qa(stable_id),policy TEXT NOT NULL,reason TEXT NOT NULL) WITHOUT ROWID")
+        self.db.commit()
+        self._conflicts_cache=None
+    def release_general_fixtures(self):
+        """Explicit local user waiver, preserving unverified provenance; never gold/public."""
+        rows=list(self.db.execute("""SELECT q.stable_id FROM qa q JOIN doc d ON d.id=q.doc_id
+          WHERE d.source_id='vcornlp-authored-qa-smoke@1' AND q.task='general' AND q.origin='AI-authored-fixture'
+          AND q.review='needs-human-review' AND q.valid=1 AND d.split='train'"""))
+        if len(rows)!=26:raise ValueError("Expected the exact 26 authored general fixtures")
+        with self.db:
+            self.db.executemany("INSERT OR IGNORE INTO qa_release VALUES(?,?,?)",
+                [(r[0],"user-waived-human-review","User authorizes local experimental use; not factual verification or gold annotation") for r in rows])
+        return len(rows)
     def __enter__(self):return self
     def __exit__(self,*e):self.db.close()
     def register(self,source):
@@ -162,6 +175,7 @@ class TaskBank:
         existed=self.db.execute("SELECT rows FROM import_batch WHERE id=?",(batch_id,)).fetchone()
         if existed:return {"replayed":True,"rows":existed[0]}
         total=0
+        self._conflicts_cache=None
         with self.db:
             self.register(source)
             it=iter(rows)
@@ -179,6 +193,7 @@ class TaskBank:
         found=self.db.execute("SELECT rows FROM import_batch WHERE id=?",(batch_id,)).fetchone()
         if found:return {"replayed":True,"rows":found[0]}
         total=0
+        self._conflicts_cache=None
         with self.db:
             self.register(source)
             it=iter(rows)
@@ -235,9 +250,11 @@ class TaskBank:
             self.db.execute("INSERT INTO import_batch VALUES(?,?,?,?,?)",(batch_id,source["id"],file_sha,total,"qa"))
         return {"replayed":False,"rows":total}
     def conflicts(self):
+        if getattr(self,"_conflicts_cache",None) is not None:return self._conflicts_cache
         groups={k:set() for k in ("cqn","cvnss","plain")}
         for row in self.db.execute("SELECT * FROM conflicts"):
             groups[row["view"]].add(row["hash"])
+        self._conflicts_cache=groups
         return groups
     def clean(self,r,conf):
         return all(r[k+"_sha" if k!="cqn" else "norm_sha"] not in conf[k] for k in ("cqn","cvnss","plain"))
@@ -262,11 +279,11 @@ class TaskBank:
         conf=self.conflicts();ctx_conf={r[0] for r in self.db.execute("SELECT context_sha FROM context_guard GROUP BY context_sha HAVING count(*)>1")}
         seen=set()
         for r in self.db.execute("""SELECT q.*,t.cqn question_cqn,t.cvnss question_cvnss,t.plain question_plain,t.norm_sha,t.cvnss_sha,t.plain_sha,
-             o.license,o.attribution,o.url,o.provenance,d.split,d.external_id source_doc,s.id source_id,s.approval,s.scope
-             FROM qa q JOIN occurrence o ON o.id=q.question_occurrence JOIN text t ON o.text_id=t.id JOIN doc d ON q.doc_id=d.id JOIN source s ON d.source_id=s.id
+             o.license,o.attribution,o.url,o.provenance,d.split,d.external_id source_doc,s.id source_id,s.approval,s.scope,qr.policy review_waiver,qr.reason review_waiver_reason
+             FROM qa q LEFT JOIN qa_release qr ON qr.stable_id=q.stable_id JOIN occurrence o ON o.id=q.question_occurrence JOIN text t ON o.text_id=t.id JOIN doc d ON q.doc_id=d.id JOIN source s ON d.source_id=s.id
              WHERE d.split=? AND (? IS NULL OR t.norm_sha=? OR t.plain_sha=?) ORDER BY q.stable_id""",(split,query,compact_key(query) if query else None,compact_key(strip_vietnamese(query)) if query else None)):
-            if public and r["approval"]!="redistribution":continue
-            if not r["valid"] or (r["review"]=="needs-human-review" and not include_review):continue
+            if public and (r["approval"]!="redistribution" or r["review_waiver"]):continue
+            if not r["valid"] or (r["review"]=="needs-human-review" and not include_review and not r["review_waiver"]):continue
             if r["scope"]=="eval-only" and split=="train":continue
             if not self.clean(r,conf) or (r["context_cqn"] and compact_key(r["context_cqn"]) in ctx_conf):continue
             key=(r["norm_sha"],compact_key(r["context_cqn"] or ""),r["answers"])
@@ -282,21 +299,26 @@ class TaskBank:
         distinct={a["text"] for r in candidates for a in r["answers"]}
         if len(distinct)!=1:return {"status":"abstain","reason":"ambiguous" if distinct else "no_verified_training_answer","answers":[]}
         r=candidates[0]
-        return {"status":"matched","answer":next(iter(distinct)),"qa_id":r["stable_id"],"origin":r["origin"],"evidence":r["evidence"],"url":r["url"]}
+        return {"status":"matched","answer":next(iter(distinct)),"qa_id":r["stable_id"],"origin":r["origin"],"review":r["review"],"review_waiver":r["review_waiver"],"evidence":r["evidence"],"url":r["url"]}
     def audit(self):
         scalar=lambda q:self.db.execute(q).fetchone()[0]
         rows=lambda q:[dict(r) for r in self.db.execute(q)]
         conf=self.conflicts()
         # Corpus sentences, not augmented questions or answers, are the one-million denominator.
-        usable={s:sum(1 for _ in self.sentences(s)) for s in ("train","dev","test")}
+        usable={};restoration={}
+        for s in ("train","dev","test"):
+            usable[s]=restoration[s]=0
+            for row in self.sentences(s):
+                usable[s]+=1;restoration[s]+=row["changed"]
         r={"schema":2,"target":TARGET,"raw_occurrences":scalar("SELECT count(*) FROM occurrence WHERE role='corpus'"),
            "unique_corpus_sentences":scalar("SELECT count(DISTINCT t.norm_sha) FROM text t JOIN occurrence o ON o.text_id=t.id WHERE o.role='corpus'"),
            "usable_unique_corpus_sentences":sum(usable.values()),"usable_by_split":usable,
-           "restoration_by_split":{s:sum(1 for _ in self.restoration(s)) for s in ("train","dev","test")},
+           "restoration_by_split":restoration,
            "qa_raw":scalar("SELECT count(*) FROM qa"),"qa_usable_by_split":{s:sum(1 for _ in self.questions(s)) for s in ("train","dev","test")},
            "qa_breakdown":rows("SELECT q.task,q.origin,q.review,d.split,count(*) count FROM qa q JOIN doc d ON q.doc_id=d.id GROUP BY q.task,q.origin,q.review,d.split"),
            "qa_invalid":scalar("SELECT count(*) FROM qa WHERE valid=0"),
-           "qa_needs_human_review":scalar("SELECT count(*) FROM qa WHERE review='needs-human-review'"),
+           "qa_needs_human_review":scalar("SELECT count(*) FROM qa WHERE review='needs-human-review' AND stable_id NOT IN (SELECT stable_id FROM qa_release)"),
+           "qa_user_waived_count":scalar("SELECT count(*) FROM qa_release"),
            "cross_split_hashes":{k:len(v) for k,v in conf.items()},
            "context_cross_split_hashes":scalar("SELECT count(*) FROM (SELECT context_sha FROM context_guard GROUP BY context_sha HAVING count(*)>1)"),
            "integrity":scalar("PRAGMA integrity_check"),"foreign_key_violations":len(rows("PRAGMA foreign_key_check")),

@@ -1,0 +1,142 @@
+# VCorNLP — CVNSS4.0 Linguistic Data SDK
+
+**v0.1.0 | Research foundation · Dai-Long Ngo-Hoàng (Long Ngo)**
+
+Kho dữ liệu NLP dùng lâu dài cho LLS, CVNSS4.0, KIFA, ViIDE, TritLang, Ngôn ngữ V,
+Vcorplus và các runtime khác. SQLite schema v1 + Python SDK/CLI, lưu nguyên CQN,
+CVNSS, ID, ranh giới từ/đơn vị âm tiết, POS/XPOS, Chunk, NER, DEPREL, nguồn và giấy phép.
+Không huấn luyện mô hình mới trong bản này. Không tuyên bố đầy đủ nhãn trên tất cả dữ liệu.
+
+**Kết quả thực nghiệm trên dữ liệu thật** (2026-12-16):
+- 3.323 câu UD Vietnamese-VTB, toàn bộ ba split release; 58.069 token;
+  POS (17 UPOS), XPOS (55 loại), DEPREL (84 loại); không có Chunk/NER gold.
+- 1.000 câu đầu tiên của một shard validation Vcorplus-20M, kiểm chứng SHA-256
+  manifest: 23.899 token tách từ tự động; không có POS/Chunk/NER gold.
+- Tổng 4.323 câu, 81.968 token occurrences, 100.663 whitespace units (gồm số/dấu câu),
+  12.188 distinct forms (hợp từ + đơn vị), 174.207 annotation rows.
+- 65 mã CVNSS trùng biểu diễn giữa các form, 662 form không reverse canonical đúng,
+  1.982 form có candidate ambiguity; sidecar CQN bảo toàn từng form.
+- 4 fingerprint giao nhau giữa split trong CQN và 4 trong CVNSS (không cộng thành 8
+  câu; có thể là cùng nhóm). LLS export loại các nhóm này ở tất cả split; không sửa
+  split nguồn. Near-duplicate contamination chưa kiểm định.
+- 0 sai lệch số token/units ghi nhận, 0 vi phạm khóa ngoại, 0 span không khớp,
+  SQLite integrity_check OK. 12/12 SDK unit tests; 100 câu train xuất profile thử
+  thành công với mask NER=0. Converter self-test 23/23.
+
+[Audit UD-VTB](reports/ud-vtb-audit.json) · [Audit kết hợp](reports/combined-audit.json) ·
+[Nguồn khóa phiên bản](registry/seed-lock.json) · [Registry tài nguyên](registry/catalog.json) ·
+[Schema](docs/SCHEMA.md) · [Giấy phép dữ liệu](docs/DATA-RIGHTS.md).
+
+## Kiến trúc
+
+```mermaid
+flowchart TD
+  A[Registry nguồn, giấy phép, SHA-256, split] --> B[Adapter CoNLL-U / Tagged / JSONL / Vcorplus]
+  B --> C[Validator + converter CVNSS4.0 pinned]
+  C --> D[(VCorNLP SQLite v1)]
+  D --> E[SDK lookup CQN/CVNSS, token/unit, annotations]
+  D --> F[LLS profiles, label masks, exact dedup]
+  D --> G[Optional Underthesea teacher]
+  G --> D
+  F --> H[LLS Student, downstream trit/Base27]
+```
+
+## Cài đặt (Python >=3.11, Node >=18)
+Không cần mô hình lớn hoặc dịch vụ cloud để đọc database; Python dùng thư viện chuẩn.
+Converter 5.0.0-audit-safe là dependency bên ngoài do tác giả cung cấp, không tái công
+khai trong repo. SHA-256 pin:
+`8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708`.
+
+```bash
+git clone https://github.com/xulytiengviet/vcornlp.git
+cd vcornlp
+python -m pip install .
+export CVNSS_CONVERTER=/absolute/path/to/converter.js
+python -m unittest discover -s tests -v
+```
+
+Windows PowerShell: `$env:CVNSS_CONVERTER = "C:\path\converter.js"`.
+Có thể dùng `python -m vcornlp` trực tiếp từ repo không cài package.
+
+### Tái lập database seed từ nguồn đã khóa
+Tải/checkout UD-VTB commit fa7130860b65db9db342542c51dc57badd30fa9e
+và các file CoNLL-U đã phát hành; tùy chọn checkout đúng shard Vcorplus từ
+commit 2ef9143d638cfe37521e3984d356a1a8cf7b27d9. Không dùng not-to-release.
+Kiểm tra quyền nguồn trước khi tải. Script tự so SHA-256 trước khi ghi DB:
+```bash
+mkdir -p output
+python tools/build_seed.py --db output/vcornlp.sqlite   --ud-dir /path/to/UD_Vietnamese-VTB   --vcorplus-shard /path/to/Vcorplus/data/v1/validation/part-00001.jsonl.gz   --converter "$CVNSS_CONVERTER" --report output/audit.json
+```
+Bỏ --vcorplus-shard để tạo UD-only. Không ghi đè DB cũ.
+Để mở rộng, dùng manifest từng shard Vcorplus để kiểm tra SHA-256 và chạy import
+từng shard; không có auto-download dữ liệu ngoài. Mẫu 1.000 câu là prefix của shard
+validation, không dùng cho train. Dữ liệu SQLite thực nghiệm được cung cấp riêng,
+không đưa binary lớn hoặc dữ liệu cần phê duyệt bổ sung vào Git.
+
+### Truy vấn và xuất LLS
+```bash
+python -m vcornlp --db output/vcornlp.sqlite lookup "Lily Xoy"
+python -m vcornlp --db output/vcornlp.sqlite audit
+python -m vcornlp --db output/vcornlp.sqlite export --split train   --profile registry/lls-ud-profile.json --output output/train.jsonl
+```
+Export --public chỉ nhận nguồn có approved-redistribution và loại nhãn pseudo.
+Train/dev/test phải được yêu cầu rõ. Mỗi trường label có mask: missing=0 không phải O.
+Profile chọn scheme/kind rõ ràng, xung đột không tự chọn. Stable keys hỗ trợ xây
+vocabulary số nguyên/dictionary snapshot riêng ở trainer; không hardcode ID SQLite.
+
+```python
+from vcornlp import Database
+from vcornlp.lls import project, ngrams
+from collections import Counter
+with Database("output/vcornlp.sqlite") as db:
+    print(db.lookup("Vidf"))
+    print(db.audit()["counts"])
+    for row in db.iter_lls("train", limit=3):
+        print(row["id"], row["tokens"][0]["annotations"])
+    counts = Counter(ngrams(db.iter_lls("train"), n=3))
+    print(counts.most_common(10))
+```
+
+### Thêm các ngữ liệu đã gán nhãn
+Tạo source manifest có id/version, URL, attribution, license, rights_evidence,
+approval=approved-local hoặc approved-redistribution và annotation run.
+Giữ split gốc; file khác nhau trong cùng split cần ID ổn định và không trùng
+external ID (tagged adapter hiện định danh theo thứ tự câu của một file per split;
+nhiều file phải dùng JSONL có ID cụ thể).
+```bash
+python -m vcornlp --db output/vcornlp.sqlite import train.tsv --format tagged  --split train --source reviewed-source.json --sha256 EXPECTED_SHA256  --scheme VLSP --columns word,pos,chunk,ner --converter "$CVNSS_CONVERTER"
+```
+PAP_NER có 5 cột theo registry Vcorplus: dùng --separator whitespace
+--columns word,pos,chunk,ner,extra --scheme PAP_NER; không tự suy diễn cột 5.
+Bộ gán nhãn khác cần profile/schema riêng. Dữ liệu VLSP đóng không được tải lại
+hoặc phát hành thiếu phép. NER IOB2 bị orphan được ghi lỗi, không sửa ngầm.
+
+### Teacher (tùy chọn)
+Cài Underthesea từ phiên bản đã kiểm tra, cung cấp mô hình và quyền sử dụng đầu ra.
+```bash
+python -m vcornlp --db output/vcornlp.sqlite teacher --source-id vcorplus-20m@1.0.0   --model-version PINNED_MODEL_REVISION --limit 1000
+```
+Teacher nhận CQN, bổ sung một run pseudo khác lên DB chỉ khi toàn bộ token khớp
+chính xác với token đã lưu; giữ lại gold. Không gán nhãn giả cho mismatch. Đường
+Teacher thực tế chưa chạy tại môi trường seed vì chưa có package và model.
+Muốn nhập teacher corpus đã gán nhãn dùng tagged hoặc JSONL adapter.
+
+## Kế hoạch 500K và LLS
+- V0.1: ổn định CQN/CVNSS schema, adapter, truy vấn, masked export, dữ liệu seed.
+- V0.2: xác minh, nhập Vcorplus đủ train/dev/test và PAP_NER hợp lệ; mục tiêu
+  500.000 câu unique được cấp quyền, không cộng nguyên các nguồn trùng nhau.
+  Nhập 50K trước, báo cáo labels theo scheme/origin/split và PII/near-dup.
+- V0.3: freeze vocabulary snapshot Base27 trên syllable/word form, benchmark
+  canonical collisions; train 100K/250K/500K LLS multi-task; gold test độc lập.
+  Không tính dữ liệu validation/test vào train. Đo WS span-F1, POS macro-F1/accuracy,
+  NER/Chunk strict entity F1; phân tích confusion và coverage.
+- V0.4: Python->C ABI, SQLite readonly WASM/npm, trit packing và CDCABI;
+  parity tests, kiểm soát dung lượng/latency. Chưa triển khai các SDK này.
+
+Tiêu chí nghiệm thu: 100% ID/token/nhãn nguồn được bảo toàn; không nhầm nhãn thiếu
+với O; không có split overlap ở export; kiểm định quyền từng tài liệu; audit
+structural PASS không đồng nghĩa mô hình NLP đã đạt độ chính xác.
+
+SQLite v1 thích hợp làm hệ quản trị; quy mô 500k+ cần benchmark I/O, database size,
+export streaming và backup. Việc chọn SQLite duy nhất, adapter Python và pin
+converter là quyết định kỹ thuật v0.1 có thể thay đổi qua migration chính thức.

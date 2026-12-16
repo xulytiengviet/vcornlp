@@ -14,6 +14,7 @@ def main():
     sub=p.add_subparsers(dest="cmd",required=True)
     sub.add_parser("init")
     sub.add_parser("release-general-fixtures")
+    sub.add_parser("release-faq100")
     imp=sub.add_parser("import")
     imp.add_argument("input");imp.add_argument("--format",choices=["vcorplus","conllu","squad","qa-jsonl","sentence-jsonl"],required=True)
     imp.add_argument("--split",choices=["train","dev","validation","test"],required=True)
@@ -22,7 +23,7 @@ def main():
     exp.add_argument("--split",choices=["train","dev","test"],required=True);exp.add_argument("--out",required=True);exp.add_argument("--public",action="store_true")
     aud=sub.add_parser("audit");aud.add_argument("--out");aud.add_argument("--require-million",action="store_true")
     train=sub.add_parser("train-restorer");train.add_argument("--model",required=True);train.add_argument("--report",required=True);train.add_argument("--beam",type=int,default=12)
-    qa=sub.add_parser("answer");qa.add_argument("question")
+    qa=sub.add_parser("answer");qa.add_argument("question");qa.add_argument("--mode",choices=["cqn","cvnss"],default="cqn")
     pred=sub.add_parser("restore");pred.add_argument("--model",required=True);pred.add_argument("text")
     a=p.parse_args()
     if a.cmd=="init":
@@ -31,6 +32,8 @@ def main():
     with TaskBank(a.db) as b:
         if a.cmd=="release-general-fixtures":
             emit({"released":b.release_general_fixtures(),"policy":"local-user-waiver","gold":False})
+        elif a.cmd=="release-faq100":
+            emit({"released":b.release_faq100(),"policy":"local-user-waiver","gold":False})
         elif a.cmd=="import":
             if sha256_file(a.input)!=a.sha256:p.error("Input SHA mismatch")
             src=json.loads(Path(a.source).read_text(encoding="utf-8"))
@@ -66,7 +69,7 @@ def main():
                     "evaluation":{s:{"unigram":evaluate(model,b.restoration(s),False),"viterbi":evaluate(model,b.restoration(s),True)} for s in ("dev","test")}}
             Path(a.report).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
             emit(report)
-        elif a.cmd=="answer":emit(b.answer(a.question))
+        elif a.cmd=="answer":emit(b.answer(a.question,a.mode))
         else:
             if str(a.model).endswith(".gz"):
                 from .context_restore import ContextRestorer

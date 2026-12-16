@@ -25,3 +25,18 @@ grant rights over unrelated data. No claim of ownership over source corpora.
 Do not redistribute pseudo labels created by a teacher unless model/output rights are
 verified. The default public export filters approved-local sources and pseudo labels.
 Rights approval is an operator declaration, not automated legal certification.
+
+## v0.4
+MIT copyright 2026 Long Ngo applies to original SDK code only, not datasets,
+third-party converter, model weights, or labels belonging to earlier authors.
+PAP_NER: Dinh-Dien La, Tien-Bang Tran, Ngoc-Huy Du, Ngoc-Hung Dang,
+Trung-Nghia Phung, Van-Khanh Tran. 2026. DOI 10.1371/journal.pone.0353166.
+Dataset DOI 10.5281/zenodo.18044019, CC BY 4.0; 3 exact Git blobs in
+registry/task-pap-ner-lock.json. Source rows retained; CQN is reconstructed
+from serialized word boundaries; CVNSS/plain are derived. No inferred gold
+POS/Chunk labels beyond the supplied annotations; raw fifth column retained.
+Original source splits retained. Document IDs unknown; per-sentence and
+input hash cross-split exclusion is not a guarantee of document-level independence.
+Public corpus ZIP contains only PAP_NER and UD-VTB, each retaining its own license.
+Authored FAQ100 is local operational data, user waived review; not gold or
+public dataset. XQuAD evaluation only. VCorplus local-only as originally admitted.

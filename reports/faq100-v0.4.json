@@ -1,0 +1,14 @@
+{
+  "faq_count": 100,
+  "mode_pass": {
+    "cqn": 100,
+    "plain": 100,
+    "cvnss": 100
+  },
+  "total_tests": 300,
+  "total_pass": 300,
+  "abstain_unseen": true,
+  "cvnss_converter_sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
+  "test_kind": "exact operational retrieval regression; authored local fixtures, not independent QA accuracy or factual verification",
+  "failed": []
+}

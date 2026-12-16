@@ -126,6 +126,17 @@ class TaskBank:
             self.db.executemany("INSERT OR IGNORE INTO qa_release VALUES(?,?,?)",
                 [(r[0],"user-waived-human-review","User authorizes local experimental use; not factual verification or gold annotation") for r in rows])
         return len(rows)
+    def release_faq100(self):
+        """Release exactly 100 local authored FAQs, retain review metadata."""
+        rows=list(self.db.execute("""SELECT q.stable_id FROM qa q JOIN doc d ON d.id=q.doc_id
+          WHERE d.source_id IN ('vcornlp-authored-qa-smoke@1','vcornlp-authored-faq@4')
+          AND q.task='general' AND q.origin='AI-authored-fixture'
+          AND q.review='needs-human-review' AND q.valid=1 AND d.split='train'"""))
+        if len(rows)!=100:raise ValueError("Expected exactly 100 valid authored FAQ fixtures")
+        with self.db:
+            self.db.executemany("INSERT OR IGNORE INTO qa_release VALUES(?,?,?)",
+              [(r[0],"user-waived-human-review","Local FAQ operational use; not independently fact-verified or gold") for r in rows])
+        return len(rows)
     def __enter__(self):return self
     def __exit__(self,*e):self.db.close()
     def register(self,source):
@@ -274,14 +285,15 @@ class TaskBank:
              "target_cqn":r["cqn"],"target_cvnss":r["cvnss"],"variant":"synthetic-strip-v1",
              "source_id":r["source_id"],"doc_id":r["doc_id"],"license":r["license"],
              "attribution":r["attribution"],"url":r["url"],"text_origin":r["text_origin"],"provenance":json.loads(r["provenance"])}
-    def questions(self,split,public=False,include_review=False,query=None):
+    def questions(self,split,public=False,include_review=False,query=None,query_mode="cqn"):
         if split not in {"train","dev","test"}:raise ValueError("Explicit split required")
+        if query_mode not in {"cqn","cvnss"}:raise ValueError("Unknown query mode")
         conf=self.conflicts();ctx_conf={r[0] for r in self.db.execute("SELECT context_sha FROM context_guard GROUP BY context_sha HAVING count(*)>1")}
         seen=set()
         for r in self.db.execute("""SELECT q.*,t.cqn question_cqn,t.cvnss question_cvnss,t.plain question_plain,t.norm_sha,t.cvnss_sha,t.plain_sha,
              o.license,o.attribution,o.url,o.provenance,d.split,d.external_id source_doc,s.id source_id,s.approval,s.scope,qr.policy review_waiver,qr.reason review_waiver_reason
              FROM qa q LEFT JOIN qa_release qr ON qr.stable_id=q.stable_id JOIN occurrence o ON o.id=q.question_occurrence JOIN text t ON o.text_id=t.id JOIN doc d ON q.doc_id=d.id JOIN source s ON d.source_id=s.id
-             WHERE d.split=? AND (? IS NULL OR t.norm_sha=? OR t.plain_sha=?) ORDER BY q.stable_id""",(split,query,compact_key(query) if query else None,compact_key(strip_vietnamese(query)) if query else None)):
+             WHERE d.split=? AND (? IS NULL OR (?='cqn' AND (t.norm_sha=? OR t.plain_sha=?)) OR (?='cvnss' AND t.cvnss_sha=?)) ORDER BY q.stable_id""",(split,query,query_mode,compact_key(query) if query else None,compact_key(strip_vietnamese(query)) if query else None,query_mode,compact_key(query) if query else None)):
             if public and (r["approval"]!="redistribution" or r["review_waiver"]):continue
             if not r["valid"] or (r["review"]=="needs-human-review" and not include_review and not r["review_waiver"]):continue
             if r["scope"]=="eval-only" and split=="train":continue
@@ -293,13 +305,13 @@ class TaskBank:
             seen.add(key); out=dict(r)
             out["answers"]=json.loads(out["answers"]);out["evidence"]=json.loads(out["evidence"]);out["provenance"]=json.loads(out["provenance"])
             yield out
-    def answer(self,query):
+    def answer(self,query,mode="cqn"):
         """Exact train-only FAQ lookup, abstain on ambiguity/unseen; not free-form QA."""
-        candidates=[r for r in self.questions("train",query=query) if r["task"] in {"general","math"} and r["answerable"] and not r["context_cqn"]]
+        candidates=[r for r in self.questions("train",query=query,query_mode=mode) if r["task"] in {"general","math"} and r["answerable"] and not r["context_cqn"]]
         distinct={a["text"] for r in candidates for a in r["answers"]}
         if len(distinct)!=1:return {"status":"abstain","reason":"ambiguous" if distinct else "no_verified_training_answer","answers":[]}
         r=candidates[0]
-        return {"status":"matched","answer":next(iter(distinct)),"qa_id":r["stable_id"],"origin":r["origin"],"review":r["review"],"review_waiver":r["review_waiver"],"evidence":r["evidence"],"url":r["url"]}
+        return {"status":"matched","answer":next(iter(distinct)),"answer_cvnss":next(a["cvnss"] for a in r["answers"] if a["text"] in distinct),"qa_id":r["stable_id"],"origin":r["origin"],"review":r["review"],"review_waiver":r["review_waiver"],"evidence":r["evidence"],"url":r["url"]}
     def audit(self):
         scalar=lambda q:self.db.execute(q).fetchone()[0]
         rows=lambda q:[dict(r) for r in self.db.execute(q)]
@@ -340,7 +352,7 @@ def vcor_rows(path,split):
 def ud_rows(path,split):
     for r in conllu(path,split):
         yield {"id":r["id"],"doc_id":r["doc_id"],"split":split,"text":r["text"],"text_origin":r["text_origin"],
-               "provenance":{"source_sentence_id":r["id"],"document_id_known":r["metadata"]["document_id_known"]}}
+               "provenance":{"source_sentence_id":r["id"],"document_id_known":r["metadata"]["document_id_known"],"ud_tokens":r["tokens"],"special_rows":r["metadata"]["special_rows"]}}
 def squad_rows(path,split,origin="source"):
     data=json.loads(Path(path).read_text(encoding="utf-8"))
     for article in data["data"]:

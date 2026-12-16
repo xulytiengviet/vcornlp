@@ -160,3 +160,36 @@ structural PASS không đồng nghĩa mô hình NLP đã đạt độ chính xá
 SQLite v1 thích hợp làm hệ quản trị; quy mô 500k+ cần benchmark I/O, database size,
 export streaming và backup. Việc chọn SQLite duy nhất, adapter Python và pin
 converter là quyết định kỹ thuật v0.1 có thể thay đổi qua migration chính thức.
+
+## VCorNLP v0.4 — Long Ngo, MIT SDK
+
+- PAP_NER: pinned 162,801 original source records, 3 split blobs exactly
+  verified by Git SHA-1, byte count, and SHA-256. The five source columns
+  remain in occurrence provenance; original labels and CVNSS token views are
+  accessible via `vcornlp.annotation.annotations(bank, occurrence_id, converter)`.
+- 100 local FAQ fixtures are activated with `release-faq100`. CQN/plain and
+  CVNSS query modes supported. User waiver is operational, not factual certification.
+- A public database containing ONLY PAP_NER and UD-VTB is available at:
+  https://drive.google.com/file/d/19npHEcxw2zBAQuVxgH8kx6AmhR5TAghJ/view
+  SHA-256: 28eb6a3011a8880e006bb60c7cf1326966dc4dcbd2723dacf0308259c05b1473.
+  40,618,601 bytes, zstd roundtrip and SQLite integrity checked.
+- Full-source count and model benchmark must be read from the v0.4 reports.
+  The 98% acceptance criterion is full held-out token accuracy; selective
+  confidence separately reports coverage and abstentions.
+- `registry/catalog-v04-review.json` distinguishes admitted datasets from
+  unverified candidates or algorithm/model references. MIT applies to SDK
+  source only; see `docs/DATA-RIGHTS.md`.
+
+### Rebuild from the verified v0.3 inputs + verified PAP_NER
+Run `tools/build_million.py` as described in the v0.3 checkpoint.
+Fetch the three pinned PAP_NER files from the revision in its lock and
+verify their complete hashes. Run:
+```sh
+python tools/import_pap.py --db public-v4.sqlite --input /path/to/PAP/Dataset --converter /path/to/pinned.js --lock registry/task-pap-ner-lock.json --ud-dir /path/to/ud-vtb
+python tools/qa_faq100.py faq-extra.jsonl
+python tools/finish_v04.py --db tasks-v4.sqlite --public-db public-v4.sqlite --converter /path/to/pinned.js --checkpoint /path/to/v03-pack --extra-faq faq-extra.jsonl --report reports/taskbank-v0.4-final.json
+python tools/eval_faq100.py --db tasks-v4.sqlite --report reports/faq100-v0.4.json
+python tools/train_v04.py --db tasks-v4.sqlite --model context-v4.json.gz --report reports/train-v0.4.json
+python tools/eval_v04.py --db tasks-v4.sqlite --model context-v4.json.gz --report reports/restorer-v0.4.json
+python -m vcornlp.task_cli --db tasks-v4.sqlite answer "Thu do cua Viet Nam la thanh pho nao?"
+```

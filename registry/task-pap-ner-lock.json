@@ -1,0 +1,83 @@
+{
+  "source": {
+    "id": "pap-ner@c530fa2e",
+    "revision": "c530fa2e45c8217450cd7ea57a06ca3200fc4341",
+    "url": "https://doi.org/10.5281/zenodo.18044019",
+    "license": "CC-BY-4.0",
+    "attribution": "PAP_NER, Dinh-Dien La, Tien-Bang Tran, Ngoc-Huy Du, Ngoc-Hung Dang, Trung-Nghia Phung, Van-Khanh Tran (2026), DOI 10.1371/journal.pone.0353166; data DOI 10.5281/zenodo.18044019; GitHub mirror nghiemmmm/PhoBERT-Legal-NER.",
+    "evidence": "PAP_NER release CC BY 4.0; exact GitHub dataset blobs matched; preserve supplied annotations, not independently gold-certified.",
+    "approval": "redistribution",
+    "scope": "train-eval"
+  },
+  "github_repository": "nghiemmmm/PhoBERT-Legal-NER",
+  "files": {
+    "train": {
+      "bytes": 64502223,
+      "git_blob_sha1": "2003b35bc61562653180c0cf46353d25800cd738",
+      "sha256": "46415fc40e88c3a415a2ee4404bfa39e8a54f8e2cc936a9abb204cb18c323ff1",
+      "path": "Dataset/train_data.txt",
+      "import": {
+        "replayed": false,
+        "rows": 142218
+      },
+      "statistics": {
+        "source_sentences": 142218,
+        "imported": 142218,
+        "token_rows": 3222134
+      }
+    },
+    "dev": {
+      "bytes": 5065759,
+      "git_blob_sha1": "f5f310bad4bd2eefca52efc1ff71f3c6f8598c62",
+      "sha256": "e4f7875b0ac5b319f36b3a203f670bb2bee55f1c551674a611113f530fee82ab",
+      "path": "Dataset/dev_data.txt",
+      "import": {
+        "replayed": false,
+        "rows": 10305
+      },
+      "statistics": {
+        "source_sentences": 10305,
+        "imported": 10305,
+        "token_rows": 245451
+      }
+    },
+    "test": {
+      "bytes": 5031951,
+      "git_blob_sha1": "41656dd190722ca50ce304db685976e31c821b5c",
+      "sha256": "1fe8b2992b00bec2457d96c20831421e7a6b9fe5b3b62320f9d0efd1217bde2a",
+      "path": "Dataset/test_data.txt",
+      "import": {
+        "replayed": false,
+        "rows": 10278
+      },
+      "statistics": {
+        "source_sentences": 10278,
+        "imported": 10278,
+        "token_rows": 243616
+      }
+    }
+  },
+  "converter_audit": {
+    "sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
+    "audit": {
+      "version": "5.0.0-audit-safe",
+      "sourceVersion": "4.1.0-pro",
+      "baseRows": 758,
+      "patch54Entries": 324,
+      "patch56Entries": 12,
+      "totalPatchEntries": 336,
+      "ambiguityGroups": 56,
+      "explicitCanonicalPolicies": 56,
+      "criticalCollisionGroups": 5,
+      "maxCandidateCount": 2,
+      "dataCorrections": 3,
+      "legacyForwardAliases": 1,
+      "silentReverseOverwrite": 0
+    },
+    "self_test": {
+      "ok": true,
+      "tests": 23,
+      "failures": []
+    }
+  }
+}

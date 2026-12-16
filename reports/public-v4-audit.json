@@ -1,0 +1,38 @@
+{
+  "schema": 2,
+  "target": 1000000,
+  "raw_occurrences": 166124,
+  "unique_corpus_sentences": 37547,
+  "usable_unique_corpus_sentences": 34195,
+  "usable_by_split": {
+    "train": 25165,
+    "dev": 4618,
+    "test": 4412
+  },
+  "restoration_by_split": {
+    "train": 25162,
+    "dev": 4618,
+    "test": 4412
+  },
+  "qa_raw": 0,
+  "qa_usable_by_split": {
+    "train": 0,
+    "dev": 0,
+    "test": 0
+  },
+  "qa_breakdown": [],
+  "qa_invalid": 0,
+  "qa_needs_human_review": 0,
+  "qa_user_waived_count": 0,
+  "cross_split_hashes": {
+    "cqn": 3340,
+    "cvnss": 3327,
+    "plain": 3345
+  },
+  "context_cross_split_hashes": 0,
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "counts_exclude_qa_from_corpus_target": true,
+  "structural_pass": true,
+  "million_target_pass": false
+}

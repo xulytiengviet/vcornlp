@@ -1,0 +1,130 @@
+{
+  "schema": 2,
+  "target": 1000000,
+  "raw_occurrences": 1146335,
+  "unique_corpus_sentences": 1009321,
+  "usable_unique_corpus_sentences": 1005789,
+  "usable_by_split": {
+    "train": 957569,
+    "dev": 24238,
+    "test": 23982
+  },
+  "restoration_by_split": {
+    "train": 956065,
+    "dev": 24217,
+    "test": 23933
+  },
+  "qa_raw": 1490,
+  "qa_usable_by_split": {
+    "train": 300,
+    "dev": 0,
+    "test": 1190
+  },
+  "qa_breakdown": [
+    {
+      "task": "extractive",
+      "origin": "xquad-vi@7d30520c",
+      "review": "dataset",
+      "split": "test",
+      "count": 1190
+    },
+    {
+      "task": "general",
+      "origin": "AI-authored-fixture",
+      "review": "needs-human-review",
+      "split": "train",
+      "count": 100
+    },
+    {
+      "task": "math",
+      "origin": "deterministic-arithmetic-v1",
+      "review": "algorithm-verified",
+      "split": "train",
+      "count": 200
+    }
+  ],
+  "qa_invalid": 0,
+  "qa_needs_human_review": 0,
+  "qa_user_waived_count": 100,
+  "cross_split_hashes": {
+    "cqn": 3520,
+    "cvnss": 3507,
+    "plain": 3525
+  },
+  "context_cross_split_hashes": 0,
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "counts_exclude_qa_from_corpus_target": true,
+  "structural_pass": true,
+  "million_target_pass": true,
+  "converter_audit": {
+    "sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
+    "audit": {
+      "version": "5.0.0-audit-safe",
+      "sourceVersion": "4.1.0-pro",
+      "baseRows": 758,
+      "patch54Entries": 324,
+      "patch56Entries": 12,
+      "totalPatchEntries": 336,
+      "ambiguityGroups": 56,
+      "explicitCanonicalPolicies": 56,
+      "criticalCollisionGroups": 5,
+      "maxCandidateCount": 2,
+      "dataCorrections": 3,
+      "legacyForwardAliases": 1,
+      "silentReverseOverwrite": 0
+    },
+    "self_test": {
+      "ok": true,
+      "tests": 23,
+      "failures": []
+    }
+  },
+  "sources": [
+    {
+      "source_id": "pap-ner@c530fa2e",
+      "split": "dev",
+      "rows": 10305
+    },
+    {
+      "source_id": "pap-ner@c530fa2e",
+      "split": "test",
+      "rows": 10278
+    },
+    {
+      "source_id": "pap-ner@c530fa2e",
+      "split": "train",
+      "rows": 142218
+    },
+    {
+      "source_id": "ud-vtb@fa713086",
+      "split": "dev",
+      "rows": 1123
+    },
+    {
+      "source_id": "ud-vtb@fa713086",
+      "split": "test",
+      "rows": 800
+    },
+    {
+      "source_id": "ud-vtb@fa713086",
+      "split": "train",
+      "rows": 1400
+    },
+    {
+      "source_id": "vcorplus-20m@1.0.0",
+      "split": "dev",
+      "rows": 19782
+    },
+    {
+      "source_id": "vcorplus-20m@1.0.0",
+      "split": "test",
+      "rows": 19711
+    },
+    {
+      "source_id": "vcorplus-20m@1.0.0",
+      "split": "train",
+      "rows": 940718
+    }
+  ]
+}

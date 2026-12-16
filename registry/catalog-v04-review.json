@@ -1,0 +1,288 @@
+{
+  "note": "Inventory review, not exhaustive all GitHub or completed rights clearance. Counts only pinned admitted records.",
+  "sources": [
+    {
+      "index": 1,
+      "name": "Underthesea",
+      "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/undertheseanlp/underthesea"
+    },
+    {
+      "index": 2,
+      "name": "VnCoreNLP",
+      "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/vncorenlp/VnCoreNLP"
+    },
+    {
+      "index": 3,
+      "name": "PhoNLP",
+      "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/VinAIResearch/PhoNLP"
+    },
+    {
+      "index": 4,
+      "name": "UD Vietnamese-VTB",
+      "status": "verified-imported",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://github.com/UniversalDependencies/UD_Vietnamese-VTB"
+    },
+    {
+      "index": 5,
+      "name": "NLP-Vietnamese-progress",
+      "status": "catalog-not-corpus",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/HuynhXuanLam-IT44/NLP-Vietnamese-progress"
+    },
+    {
+      "index": 6,
+      "name": "nom-vn",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/nrl-ai/nom-vn"
+    },
+    {
+      "index": 7,
+      "name": "yammdd/vietnamese-text-normalization",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/yammdd/vietnamese-text-normalization"
+    },
+    {
+      "index": 8,
+      "name": "VietNormalizer",
+      "status": "missing-exact-repository-link",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/"
+    },
+    {
+      "index": 9,
+      "name": "vi-tokenizer (Rust port of pyvi)",
+      "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/mayocream/vi-tokenizer"
+    },
+    {
+      "index": 10,
+      "name": "XQuAD",
+      "status": "verified-eval-only",
+      "license": "CC-BY-SA-4.0",
+      "url": "https://github.com/google-deepmind/xquad"
+    },
+    {
+      "index": 11,
+      "name": "VMLU",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/ZaloAI-Jaist/VMLU"
+    },
+    {
+      "index": 12,
+      "name": "MLQA",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/facebookresearch/MLQA"
+    },
+    {
+      "index": 13,
+      "name": "VietnameseDatasets",
+      "status": "catalog-not-corpus",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/kietnv/VietnameseDatasets"
+    },
+    {
+      "index": 14,
+      "name": "ViLegalLM",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/ntphuc149/ViLegalLM"
+    },
+    {
+      "index": 15,
+      "name": "ViMedAQA",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/trminhnam/vimedaqa"
+    },
+    {
+      "index": 16,
+      "name": "ViHERMES",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/ura-hcmut/ViHERMES"
+    },
+    {
+      "index": 17,
+      "name": "Vietnamese Datasets (tổng hợp)",
+      "status": "catalog-not-corpus",
+      "license": "not-verified-in-this-pass"
+    },
+    {
+      "index": 18,
+      "name": "Vietnamese News Dataset (UVN-1)",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/undertheseanlp/underthesea"
+    },
+    {
+      "index": 19,
+      "name": "fsnaix/vietnamese-corpus-large",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://huggingface.co/datasets/fsnaix/vietnamese-corpus-large"
+    },
+    {
+      "index": 20,
+      "name": "BlossomsAI/vietnamese-corpus",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://huggingface.co/datasets/BlossomsAI/vietnamese-corpus"
+    },
+    {
+      "index": 21,
+      "name": "PhoBERT",
+      "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/VinAIResearch/PhoBERT"
+    },
+    {
+      "index": 22,
+      "name": "ViDeBERTa",
+      "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/HySonLab/ViDeBERTa"
+    },
+    {
+      "index": 23,
+      "name": "viBERT / vELECTRA (FPT)",
+      "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/fpt-corp/viBERT"
+    },
+    {
+      "index": 24,
+      "name": "PhoW2V",
+      "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/datquocnguyen/PhoW2V"
+    },
+    {
+      "index": 25,
+      "name": "ETNLP",
+      "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/vietnlp/etnlp"
+    },
+    {
+      "index": 26,
+      "name": "VietOCR",
+      "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/pbcquoc/vietocr"
+    },
+    {
+      "index": 27,
+      "name": "PhoASR",
+      "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/Qualcomm-AI-research/PhoASR"
+    },
+    {
+      "index": 28,
+      "name": "VietMedKG",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/HySonLab/VietMedKG"
+    },
+    {
+      "index": 29,
+      "name": "ViCorpReviews",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/khanhlonguit/ViCorpReviews"
+    },
+    {
+      "index": 30,
+      "name": "ViDia2Std",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass",
+      "url": "https://github.com/biuinvincible/ViDia2Std"
+    },
+    {
+      "name": "GPTViet",
+      "url": "https://github.com/VietnamAIHub/GPTViet",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass"
+    },
+    {
+      "name": "NLP-Vietnamese-progress resources",
+      "url": "https://github.com/undertheseanlp/NLP-Vietnamese-progress/blob/master/tasks/resources.md",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass"
+    },
+    {
+      "name": "VNESEcorpus / VNTQcorpus",
+      "url": "https://github.com/undertheseanlp/NLP-Vietnamese-progress/blob/master/tasks/resources.md",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass"
+    },
+    {
+      "name": "NewsCategory",
+      "url": "https://github.com/tungnk99/awesome-vietnamese-datasets",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass"
+    },
+    {
+      "name": "telexyz/data",
+      "url": "https://github.com/telexyz/data",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass"
+    },
+    {
+      "name": "undertheseanlp/resources",
+      "url": "https://github.com/undertheseanlp/resources",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass"
+    },
+    {
+      "name": "vndee catalog",
+      "url": "https://github.com/vndee/awsome-vietnamese-nlp",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass"
+    },
+    {
+      "name": "telexyz/vi",
+      "url": "https://github.com/telexyz/vi",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass"
+    },
+    {
+      "name": "Vietnamese LLM instruction catalog",
+      "url": "https://github.com/Khang-9966/Vietnamese-LLM-instruction-datasets",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass"
+    },
+    {
+      "name": "Binhvq News Corpus",
+      "url": "https://github.com/binhvq/news-corpus",
+      "status": "candidate-not-admitted",
+      "license": "not-verified-in-this-pass"
+    },
+    {
+      "name": "PAP_NER",
+      "url": "https://github.com/nghiemmmm/PhoBERT-Legal-NER",
+      "status": "verified-imported",
+      "license": "CC-BY-4.0",
+      "lock": "task-pap-ner-lock.json"
+    },
+    {
+      "name": "VCorplus",
+      "url": "https://github.com/xulytiengviet/Vcorplus",
+      "status": "verified-imported-local",
+      "license": "per-record",
+      "lock": "task-vcorplus-lock.json"
+    }
+  ]
+}

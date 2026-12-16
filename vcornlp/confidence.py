@@ -39,3 +39,15 @@ def scored(model,text,mode):
         margin=float("inf") if len(scores)==1 else scores[0][0]-scores[1][0]
         result.append((pattern(raw,scores[0][1]),margin if ok else -float("inf")))
     return result
+
+def restore_selective(model,text,threshold,mode="viterbi"):
+    """Return partial restoration and explicit unresolved units (not a guarantee)."""
+    if not math.isfinite(threshold) or threshold<0:raise ValueError("Invalid threshold")
+    predictions=scored(model,text,mode);out=[];end=0;accepted=0;unresolved=[]
+    for span,(guess,margin) in zip(words(text),predictions):
+        ok=margin>=threshold
+        out.extend([text[end:span.start()],guess if ok else span.group()]);end=span.end()
+        if ok:accepted+=1
+        else:unresolved.append({"start":span.start(),"end":span.end(),"input":span.group(),"suggestion":guess,"margin":margin if math.isfinite(margin) else None})
+    out.append(text[end:])
+    return {"restored":"".join(out),"accepted_units":accepted,"total_units":len(predictions),"coverage":accepted/max(1,len(predictions)),"unresolved":unresolved,"threshold":threshold,"mode":mode}

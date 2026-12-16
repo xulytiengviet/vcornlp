@@ -1,6 +1,27 @@
 # VCorNLP — CVNSS4.0 Linguistic Data SDK
 
-**v0.3.0 | 600k source-corpus gate + Context Viterbi**
+**v0.4.0 | One-million-sentence gate PASS · Long Ngo · MIT SDK**
+
+- **1,005,789 usable unique source sentences** (1,146,335 raw occurrences;
+  train 957,569 / dev 24,238 / test 23,982). Corpus count excludes QA and
+  augmented CQN/plain/CVNSS representations.
+- PAP_NER full three splits verified by Git blob SHA and source metadata;
+  native labels preserved. 100 authored local FAQ, 200 algorithm-verified
+  arithmetic, 1,190 XQuAD eval only. All 300 FAQ retrieval regressions passed.
+- SQLite integrity OK, zero FK violations; converter 23/23; SDK 25/25.
+- [Corpus audit](reports/taskbank-v0.4-final.json) · [FAQ audit](reports/faq100-v0.4.json) · [Source review](registry/catalog-v04-review.json) · [Storage audit](reports/storage-v0.4.json).
+- Fresh contextual model trained on 957,569 clean train sentences, 36,367,671 bytes.
+- Full held-out test, 23,933 changed sentences / 661,261 lexical units:
+  Unigram 72.1949%, Bigram Viterbi 93.3476%, Context Viterbi 93.8124%.
+  Strict both-over-98% gate FAIL; Unigram fixed-mapping optimistic oracle 76.8677%.
+- Selective confidence thresholds calibrated only on dev: Unigram threshold 4
+  -> 99.4512% accepted accuracy at 19.7158% coverage; Viterbi threshold 3
+  -> 98.9518% accepted accuracy at 88.2549% coverage on deterministic 2,000
+  held-out sentence sample (55,453 units), not full-test accuracy.
+- [Fresh training](reports/train-v0.4.json) · [Restoration benchmark](reports/restorer-v0.4.json).
+  The model is statistical, not a neural LLS.
+
+## Historical v0.3.0 | 600k source-corpus gate + Context Viterbi
 
 - 81/81 VCorplus shards imported and compressed/decompressed SHA-256 verified; 983,534 actual raw source occurrences (including UD-VTB), 974,890 unique usable source sentences (97.489% of 1M), 600k PASS.
 - 933,789 train / 20,739 dev / 20,362 test; 226 local train QA / 1,190 held-out test QA; integrity OK, 0 FK violations.
@@ -193,3 +214,14 @@ python tools/train_v04.py --db tasks-v4.sqlite --model context-v4.json.gz --repo
 python tools/eval_v04.py --db tasks-v4.sqlite --model context-v4.json.gz --report reports/restorer-v0.4.json
 python -m vcornlp.task_cli --db tasks-v4.sqlite answer "Thu do cua Viet Nam la thanh pho nao?"
 ```
+
+### Selective local restoration (abstentions remain in the output)
+
+```sh
+python -m vcornlp.task_cli --db tasks-v4.sqlite restore --model context-v4.json.gz --mode viterbi --confidence-threshold 3 "Toi yeu tieng Viet."
+python -m vcornlp.task_cli --db tasks-v4.sqlite restore --model context-v4.json.gz --mode unigram --confidence-threshold 4 "Toi yeu tieng Viet."
+python tools/export_labelled_v04.py --db public-v4.sqlite --converter /path/to/pinned.js --split train --public --output labels.jsonl
+```
+Thresholds are empirical, not guarantees on new domains. Label export skips
+invalid BIO transitions and preserves source schemes. Corpus with no source
+labels is not assigned invented gold labels.

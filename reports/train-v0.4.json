@@ -1,0 +1,58 @@
+{
+  "training_sentences": 957569,
+  "unigram_types": 235519,
+  "bigram_types": 2763335,
+  "context_trigrams": 2270888,
+  "dev_sample": 1200,
+  "dev_tuning": [
+    {
+      "context_weight": 0.0,
+      "trigram_weight": 0.0,
+      "unit_accuracy": 0.9075247173050737
+    },
+    {
+      "context_weight": 0.35,
+      "trigram_weight": 0.5,
+      "unit_accuracy": 0.9116985376827896
+    },
+    {
+      "context_weight": 0.65,
+      "trigram_weight": 0.8,
+      "unit_accuracy": 0.9101000532828133
+    },
+    {
+      "context_weight": 1.0,
+      "trigram_weight": 1.0,
+      "unit_accuracy": 0.9073175063643361
+    },
+    {
+      "context_weight": 0.75,
+      "trigram_weight": 0.0,
+      "unit_accuracy": 0.9062814516606477
+    },
+    {
+      "context_weight": 0.35,
+      "trigram_weight": 1.2,
+      "unit_accuracy": 0.9117281392457521
+    },
+    {
+      "context_weight": 0.85,
+      "trigram_weight": 1.6,
+      "unit_accuracy": 0.9091528032680125
+    },
+    {
+      "context_weight": 1.3,
+      "trigram_weight": 1.5,
+      "unit_accuracy": 0.9052453969569594
+    }
+  ],
+  "chosen": {
+    "context_weight": 0.35,
+    "trigram_weight": 1.2,
+    "unit_accuracy": 0.9117281392457521
+  },
+  "seconds": 220.18631279400006,
+  "model_sha256": "d165d03225620749bd61aa70573356d78853291f7194d0c14f108ab8f2031f4d",
+  "model_bytes": 36367671,
+  "scope": "fresh train-only; all trigram candidates supported by train; dev-only tuning, no test tuning"
+}

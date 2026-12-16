@@ -24,7 +24,7 @@ def main():
     aud=sub.add_parser("audit");aud.add_argument("--out");aud.add_argument("--require-million",action="store_true")
     train=sub.add_parser("train-restorer");train.add_argument("--model",required=True);train.add_argument("--report",required=True);train.add_argument("--beam",type=int,default=12)
     qa=sub.add_parser("answer");qa.add_argument("question");qa.add_argument("--mode",choices=["cqn","cvnss"],default="cqn")
-    pred=sub.add_parser("restore");pred.add_argument("--model",required=True);pred.add_argument("text")
+    pred=sub.add_parser("restore");pred.add_argument("--model",required=True);pred.add_argument("--confidence-threshold",type=float);pred.add_argument("--mode",choices=["viterbi","unigram"],default="viterbi");pred.add_argument("text")
     a=p.parse_args()
     if a.cmd=="init":
         with TaskBank(a.db,create=True):emit({"schema":2,"status":"created"})
@@ -75,5 +75,10 @@ def main():
                 from .context_restore import ContextRestorer
                 model=ContextRestorer.load(a.model)
             else:model=Restorer.load(a.model)
-            out,n=model.restore(a.text);emit({"input":a.text,"restored":out,"unknown_units":n})
+            if a.confidence_threshold is not None:
+                if not str(a.model).endswith(".gz"):p.error("Selective confidence requires context model")
+                from .confidence import restore_selective
+                emit({"input":a.text,**restore_selective(model,a.text,a.confidence_threshold,a.mode)})
+            else:
+                out,n=model.restore(a.text,a.mode=="viterbi");emit({"input":a.text,"restored":out,"unknown_units":n})
 if __name__=="__main__":main()

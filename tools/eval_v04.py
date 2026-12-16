@@ -20,7 +20,9 @@ def selective(rows,mode,thresholds):
   assert r["split"] in ("test","dev")
   outcomes=scored(MODEL,r["input"],mode)
   gold=[m.group() for m in words(r["target_cqn"])]
-  if len(outcomes)!=len(gold):raise AssertionError("Unit mismatch")
+  if len(outcomes)!=len(gold):
+   for c in totals.values():c["total"]+=len(gold);c["misaligned_abstained_units"]+=len(gold);c["misaligned_abstained_sentences"]+=1
+   continue
   for (pred,margin),truth in zip(outcomes,gold):
    for t,c in totals.items():
     c["total"]+=1
@@ -29,13 +31,16 @@ def selective(rows,mode,thresholds):
  return {t:{**dict(c),"coverage":c["accepted"]/c["total"],"accuracy":c["correct"]/c["accepted"] if c["accepted"] else 0.,"correct_over_all":c["correct"]/c["total"]} for t,c in totals.items()}
 def main():
  global MODEL
- p=argparse.ArgumentParser();p.add_argument("--db",required=True);p.add_argument("--model",required=True);p.add_argument("--report",type=Path,required=True);p.add_argument("--jobs",type=int,default=6);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("--db",required=True);p.add_argument("--model",required=True);p.add_argument("--report",type=Path,required=True);p.add_argument("--jobs",type=int,default=6);p.add_argument("--selective-only",action="store_true");a=p.parse_args()
  MODEL=ContextRestorer.load(a.model);print("LOADED",flush=True)
  with TaskBank(a.db) as b:
   b.db.execute("PRAGMA cache_size=-131072")
   dev=list(b.restoration("dev"));test=list(b.restoration("test"))
  report={"model_sha256":sha256_file(a.model),"method":"frozen train-only model; context weights chosen on dev, no test tuning"}
- for label,data in [("expanded_test",test),("ud_test",[r for r in test if r["source_id"].startswith("ud-vtb")]),("pap_test",[r for r in test if r["source_id"].startswith("pap-ner")])]:
+ if a.selective_only:
+  report=json.loads(a.report.read_text())
+  if report["model_sha256"]!=sha256_file(a.model):raise ValueError("Report/model mismatch")
+ for label,data in ([] if a.selective_only else [("expanded_test",test),("ud_test",[r for r in test if r["source_id"].startswith("ud-vtb")]),("pap_test",[r for r in test if r["source_id"].startswith("pap-ner")])]):
   if not data:continue
   totals={m:Counter() for m in MODES};jobs=min(a.jobs,8)
   with mp.get_context("fork").Pool(jobs) as pool:
@@ -47,7 +52,7 @@ def main():
   a.report.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
  def sample(rows,n):return rows[::max(1,len(rows)//n)][:n]
  dr,tr=sample(dev,1500),sample(test,2000)
- report["selective"]={"dev_sentences":len(dr),"test_sentences":len(tr),"calibration_target":.985,"note":"separate sampled metric; abstentions reduce coverage; not full test accuracy"}
+ report["selective"]={"dev_sentences":len(dr),"test_sentences":len(tr),"calibration_target":.985,"note":"separate sampled metric; abstentions reduce coverage; every unit in misaligned sentences abstained and counted in denominator; not full test accuracy"}
  for mode in ["unigram","viterbi"]:
   cal=selective(dr,mode,THRESHOLDS)
   eligible=[t for t,r in cal.items() if r["accuracy"]>=.985 and r["accepted"]>=100]

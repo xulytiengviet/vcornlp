@@ -25,6 +25,6 @@ test_faq100_three_views_and_private (test_v04.V04Tests.test_faq100_three_views_a
 test_pap_columns_and_alignment (test_v04.V04Tests.test_pap_columns_and_alignment) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 1.973s
+Ran 25 tests in 1.977s
 
 OK

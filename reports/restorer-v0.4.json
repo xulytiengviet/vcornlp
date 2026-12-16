@@ -1,0 +1,193 @@
+{
+  "model_sha256": "d165d03225620749bd61aa70573356d78853291f7194d0c14f108ab8f2031f4d",
+  "method": "frozen train-only model; context weights chosen on dev, no test tuning",
+  "expanded_test": {
+    "unigram": {
+      "sentences": 23933,
+      "sentence_correct": 505,
+      "units": 661261,
+      "unknown_units": 4740,
+      "unit_correct": 477397,
+      "unit_count_mismatches": 446,
+      "unit_accuracy": 0.7219494269282477,
+      "sentence_exact": 0.02110057243137091,
+      "unknown_rate": 0.007168122723100258
+    },
+    "bigram_viterbi": {
+      "sentences": 23933,
+      "sentence_correct": 11780,
+      "units": 661261,
+      "unknown_units": 4740,
+      "unit_correct": 617271,
+      "unit_count_mismatches": 446,
+      "unit_accuracy": 0.9334755867955316,
+      "sentence_exact": 0.4922074123595036,
+      "unknown_rate": 0.007168122723100258
+    },
+    "context_viterbi": {
+      "sentences": 23933,
+      "sentence_correct": 12322,
+      "units": 661261,
+      "unknown_units": 4740,
+      "unit_correct": 620345,
+      "unit_count_mismatches": 446,
+      "unit_accuracy": 0.9381242807303016,
+      "sentence_exact": 0.5148539673254502,
+      "unknown_rate": 0.007168122723100258
+    },
+    "oracle_unigram": {
+      "units": 661261,
+      "aligned_units": 646055,
+      "oracle_correct_upper_bound": 508296,
+      "oracle_accuracy_upper_bound": 0.7686768159622297,
+      "ambiguous_plain_surfaces": 1461,
+      "diagnostic_only": true
+    }
+  },
+  "ud_test": {
+    "unigram": {
+      "sentences": 792,
+      "sentence_correct": 17,
+      "units": 11973,
+      "unknown_units": 8,
+      "unit_correct": 7839,
+      "unit_count_mismatches": 0,
+      "unit_accuracy": 0.6547231270358306,
+      "sentence_exact": 0.021464646464646464,
+      "unknown_rate": 0.0006681700492775411
+    },
+    "bigram_viterbi": {
+      "sentences": 792,
+      "sentence_correct": 167,
+      "units": 11973,
+      "unknown_units": 8,
+      "unit_correct": 10246,
+      "unit_count_mismatches": 0,
+      "unit_accuracy": 0.8557587906122108,
+      "sentence_exact": 0.21085858585858586,
+      "unknown_rate": 0.0006681700492775411
+    },
+    "context_viterbi": {
+      "sentences": 792,
+      "sentence_correct": 171,
+      "units": 11973,
+      "unknown_units": 8,
+      "unit_correct": 10327,
+      "unit_count_mismatches": 0,
+      "unit_accuracy": 0.862524012361146,
+      "sentence_exact": 0.2159090909090909,
+      "unknown_rate": 0.0006681700492775411
+    },
+    "oracle_unigram": {
+      "units": 11973,
+      "aligned_units": 11973,
+      "oracle_correct_upper_bound": 9399,
+      "oracle_accuracy_upper_bound": 0.7850162866449512,
+      "ambiguous_plain_surfaces": 435,
+      "diagnostic_only": true
+    }
+  },
+  "pap_test": {
+    "unigram": {
+      "sentences": 3620,
+      "sentence_correct": 5,
+      "units": 125331,
+      "unknown_units": 29,
+      "unit_correct": 83401,
+      "unit_count_mismatches": 226,
+      "unit_accuracy": 0.6654458992587627,
+      "sentence_exact": 0.0013812154696132596,
+      "unknown_rate": 0.0002313872864654395
+    },
+    "bigram_viterbi": {
+      "sentences": 3620,
+      "sentence_correct": 2496,
+      "units": 125331,
+      "unknown_units": 29,
+      "unit_correct": 115785,
+      "unit_count_mismatches": 226,
+      "unit_accuracy": 0.923833688393135,
+      "sentence_exact": 0.6895027624309392,
+      "unknown_rate": 0.0002313872864654395
+    },
+    "context_viterbi": {
+      "sentences": 3620,
+      "sentence_correct": 2592,
+      "units": 125331,
+      "unknown_units": 29,
+      "unit_correct": 116050,
+      "unit_count_mismatches": 226,
+      "unit_accuracy": 0.9259480894591122,
+      "sentence_exact": 0.7160220994475138,
+      "unknown_rate": 0.0002313872864654395
+    },
+    "oracle_unigram": {
+      "units": 125331,
+      "aligned_units": 117160,
+      "oracle_correct_upper_bound": 107876,
+      "oracle_accuracy_upper_bound": 0.8607287901636467,
+      "ambiguous_plain_surfaces": 382,
+      "diagnostic_only": true
+    }
+  },
+  "selective": {
+    "dev_sentences": 1500,
+    "test_sentences": 2000,
+    "calibration_target": 0.985,
+    "note": "separate sampled metric; abstentions reduce coverage; every unit in misaligned sentences abstained and counted in denominator; not full test accuracy",
+    "unigram": {
+      "threshold": 4,
+      "dev": {
+        "total": 41763,
+        "accepted": 7965,
+        "correct": 7916,
+        "misaligned_abstained_units": 1975,
+        "misaligned_abstained_sentences": 58,
+        "coverage": 0.1907190575389699,
+        "accuracy": 0.9938480853735091,
+        "correct_over_all": 0.18954577017934535
+      },
+      "heldout_test": {
+        "total": 55453,
+        "accepted": 10933,
+        "correct": 10873,
+        "misaligned_abstained_units": 1130,
+        "misaligned_abstained_sentences": 32,
+        "coverage": 0.19715795358231294,
+        "accuracy": 0.9945120278057258,
+        "correct_over_all": 0.1960759562151732
+      }
+    },
+    "viterbi": {
+      "threshold": 3,
+      "dev": {
+        "total": 41763,
+        "accepted": 35827,
+        "correct": 35452,
+        "misaligned_abstained_units": 1975,
+        "misaligned_abstained_sentences": 58,
+        "coverage": 0.8578646170054833,
+        "accuracy": 0.9895330337454992,
+        "correct_over_all": 0.8488853770083566
+      },
+      "heldout_test": {
+        "total": 55453,
+        "accepted": 48940,
+        "correct": 48427,
+        "misaligned_abstained_units": 1130,
+        "misaligned_abstained_sentences": 32,
+        "coverage": 0.8825491857969813,
+        "accuracy": 0.9895177768696363,
+        "correct_over_all": 0.8732981083079364
+      }
+    }
+  },
+  "full_test_both_over_98": false,
+  "tokenizer_diagnostic": {
+    "input_gold_misaligned_sentences": 444,
+    "input_gold_misaligned_with_different_protected_matches": 442,
+    "prediction_gold_misaligned_sentences": 446,
+    "optimistic_alignment_ceiling_with_current_zero_credit_for_misaligned_inputs": 0.9770045413233202,
+    "note": "Investigation after benchmark, not training or evaluation exclusion. Future tokenizer repair needs a new held-out benchmark."
+  }
+}

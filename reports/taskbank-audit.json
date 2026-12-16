@@ -1,0 +1,59 @@
+{
+  "schema": 2,
+  "target": 1000000,
+  "raw_occurrences": 43113,
+  "unique_corpus_sentences": 42915,
+  "usable_unique_corpus_sentences": 42910,
+  "usable_by_split": {
+    "train": 33788,
+    "dev": 8330,
+    "test": 792
+  },
+  "restoration_by_split": {
+    "train": 33768,
+    "dev": 8319,
+    "test": 792
+  },
+  "qa_raw": 1416,
+  "qa_usable_by_split": {
+    "train": 200,
+    "dev": 0,
+    "test": 1190
+  },
+  "qa_breakdown": [
+    {
+      "task": "extractive",
+      "origin": "xquad-vi@7d30520c",
+      "review": "dataset",
+      "split": "test",
+      "count": 1190
+    },
+    {
+      "task": "general",
+      "origin": "AI-authored-fixture",
+      "review": "needs-human-review",
+      "split": "train",
+      "count": 26
+    },
+    {
+      "task": "math",
+      "origin": "deterministic-arithmetic-v1",
+      "review": "algorithm-verified",
+      "split": "train",
+      "count": 200
+    }
+  ],
+  "qa_invalid": 0,
+  "qa_needs_human_review": 26,
+  "cross_split_hashes": {
+    "cqn": 5,
+    "cvnss": 5,
+    "plain": 5
+  },
+  "context_cross_split_hashes": 0,
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "counts_exclude_qa_from_corpus_target": true,
+  "structural_pass": true,
+  "million_target_pass": false
+}

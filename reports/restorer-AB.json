@@ -1,0 +1,58 @@
+{
+  "training_sentences": 33788,
+  "unigram_types": 5534,
+  "bigram_types": 84272,
+  "method": "train-only syllable unigram and interpolated bigram Viterbi",
+  "evaluation": {
+    "dev": {
+      "unigram": {
+        "sentences": 8319,
+        "sentence_correct": 132,
+        "units": 222240,
+        "unknown_units": 11188,
+        "unit_correct": 153160,
+        "unit_count_mismatches": 52,
+        "sentence_exact": 0.015867291741795887,
+        "unit_accuracy": 0.6891648668106551,
+        "unknown_rate": 0.05034197264218863,
+        "elapsed_seconds": 3.1952196950001053
+      },
+      "viterbi": {
+        "sentences": 8319,
+        "sentence_correct": 899,
+        "units": 222240,
+        "unknown_units": 11188,
+        "unit_correct": 185812,
+        "unit_count_mismatches": 52,
+        "sentence_exact": 0.10806587330207958,
+        "unit_accuracy": 0.8360871130309575,
+        "unknown_rate": 0.05034197264218863,
+        "elapsed_seconds": 7.6207339769998725
+      }
+    },
+    "test": {
+      "unigram": {
+        "sentences": 792,
+        "sentence_correct": 28,
+        "units": 11973,
+        "unknown_units": 44,
+        "unit_correct": 8342,
+        "sentence_exact": 0.03535353535353535,
+        "unit_accuracy": 0.696734318884156,
+        "unknown_rate": 0.0036749352710264763,
+        "elapsed_seconds": 0.3153593289998753
+      },
+      "viterbi": {
+        "sentences": 792,
+        "sentence_correct": 122,
+        "units": 11973,
+        "unknown_units": 44,
+        "unit_correct": 9842,
+        "sentence_exact": 0.15404040404040403,
+        "unit_accuracy": 0.8220162031236949,
+        "unknown_rate": 0.0036749352710264763,
+        "elapsed_seconds": 0.5517421800000193
+      }
+    }
+  }
+}

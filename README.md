@@ -1,5 +1,14 @@
 # VCorNLP — CVNSS4.0 Linguistic Data SDK
 
+**v0.2.0 | TaskBank QA + phục hồi dấu (2026-12-16)**
+
+- 42.910 câu nguồn duy nhất đủ điều kiện xuất, 1.190 XQuAD QA chỉ đánh giá, 200 QA số học kiểm chứng tự động; 26 QA phổ thông chờ duyệt.
+- Viterbi 82,20% độ chính xác đơn vị từ chữ cái trên 792 câu test (unigram 69,67%); toàn câu 15,40%.
+- Mục tiêu 1.000.000 câu chưa đạt. Builder 81 shard đã khóa manifest, chưa chạy toàn bộ.
+- [Kiến trúc, nguồn và lộ trình 1M](docs/QA-RESTORE-1M.md) · [Audit](reports/taskbank-audit.json) · [A/B](reports/restorer-AB.json).
+
+## Lõi annotation v1 (được giữ nguyên)
+
 **v0.1.0 | Research foundation · Dai-Long Ngo-Hoàng (Long Ngo)**
 
 Kho dữ liệu NLP dùng lâu dài cho LLS, CVNSS4.0, KIFA, ViIDE, TritLang, Ngôn ngữ V,

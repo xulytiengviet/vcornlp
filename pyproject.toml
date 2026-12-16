@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "vcornlp"
-version = "0.1.0"
+version = "0.2.0"
 description = "CVNSS4.0 corpus annotation store and LLS data SDK"
 requires-python = ">=3.11"
 dependencies = []
 [project.scripts]
 vcornlp = "vcornlp.__main__:main"
 [tool.setuptools.package-data]
-vcornlp = ["schema.sql", "bridge.cjs"]
+vcornlp = ["schema.sql", "bridge.cjs", "task_bridge.cjs"]
 [tool.setuptools.packages.find]
 include = ["vcornlp*"]

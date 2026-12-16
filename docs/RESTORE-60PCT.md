@@ -70,6 +70,26 @@ accuracy and original held-out intersection, including any removed conflicts.
 A >90% candidate must actually exceed the threshold on the fixed common
 protocol, not change the denominator or use test labels.
 
+## Actual held-out restoration results
+
+| Method | Original 792 (same 11,973 units) | Expanded 20,313 (535,930 units) |
+|---|---:|---:|
+| Unigram | 65.3470% | 73.5432% |
+| Bigram Viterbi | 85.5759% | 93.6160% |
+| Context Viterbi | 86.2524% | 94.1065% |
+| Unigram oracle ceiling | 78.5016% | 76.8085% |
+
+Context exact sentence: 21.9697% original and 48.0677% expanded.
+220 expanded test sentences have unit alignment mismatches; counted
+conservatively as errors, not dropped. 4,711 unknown units; no test
+labels used for training, parameters chosen on 1,000 dev sentences.
+Unigram decreases on original test compared to v0.2 because larger
+training corpus has Wikipedia domain imbalance. More data does not
+remove contextual ambiguity. The original benchmark remains below 90%.
+Expanded Viterbi gate PASS; both methods >90% gate FAIL.
+[Verified report](../reports/restorer-v0.3-verified.json).
+The model is an actual compressed statistical checkpoint, not a neural LLS.
+
 ## General QA: no human-review queue
 
 By explicit project-user instruction, the 26 authored general QA fixtures

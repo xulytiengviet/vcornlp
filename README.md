@@ -6,7 +6,9 @@
 - 933,789 train / 20,739 dev / 20,362 test; 226 local train QA / 1,190 held-out test QA; integrity OK, 0 FK violations.
 - [Full audit](reports/taskbank-v0.3-final.json). The million target remains FAIL (25,110 sentences short).
 - Strict Unigram ceiling on the original test: 78.50%; no false >90% claim.
-- Contextual Viterbi and explicit local QA waiver for the 26 authored general fixtures; no gold relabeling.
+- Contextual Viterbi: 94.1065% lexical-unit accuracy on 20,313 expanded held-out sentences, 86.2524% on original 792. Unigram: 73.5432% expanded, 65.3470% original; strict >90% gate not achieved for both.
+- 26 authored general fixtures locally released by explicit user instruction; no gold relabeling.
+- [Restoration benchmark](reports/restorer-v0.3-verified.json).
 - [Methods, source review, reproduction](docs/RESTORE-60PCT.md) · [Unigram diagnostic](reports/unigram-ceiling-v0.3.json).
 
 **v0.2.0 | TaskBank QA + phục hồi dấu (2026-12-16)**

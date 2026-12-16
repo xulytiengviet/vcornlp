@@ -1,0 +1,145 @@
+{
+  "original_test_count": 792,
+  "original_test_retained": 792,
+  "method": "frozen model, equivalent exact integer aggregation",
+  "model": "context-v3.json.gz",
+  "original_test_intersection": {
+    "unigram": {
+      "sentences": 792,
+      "sentence_correct": 17,
+      "units": 11973,
+      "unknown_units": 8,
+      "unit_correct": 7824,
+      "elapsed_seconds": 0.18299652399946353,
+      "unit_accuracy": 0.6534703081934352,
+      "sentence_exact": 0.021464646464646464,
+      "unknown_rate": 0.0006681700492775411
+    },
+    "bigram_viterbi": {
+      "sentences": 792,
+      "sentence_correct": 165,
+      "units": 11973,
+      "unknown_units": 8,
+      "unit_correct": 10246,
+      "elapsed_seconds": 3.780693448999955,
+      "unit_accuracy": 0.8557587906122108,
+      "sentence_exact": 0.20833333333333334,
+      "unknown_rate": 0.0006681700492775411
+    },
+    "context_viterbi": {
+      "sentences": 792,
+      "sentence_correct": 174,
+      "units": 11973,
+      "unknown_units": 8,
+      "unit_correct": 10327,
+      "elapsed_seconds": 1.9150973820001127,
+      "unit_accuracy": 0.862524012361146,
+      "sentence_exact": 0.2196969696969697,
+      "unknown_rate": 0.0006681700492775411
+    },
+    "oracle_unigram": {
+      "units": 11973,
+      "aligned_units": 11973,
+      "oracle_correct_upper_bound": 9399,
+      "oracle_accuracy_upper_bound": 0.7850162866449512,
+      "ambiguous_plain_surfaces": 435,
+      "diagnostic_only": true
+    },
+    "wall_seconds": 1.3678914209999675
+  },
+  "expanded_test": {
+    "unigram": {
+      "sentences": 20313,
+      "sentence_correct": 493,
+      "units": 535930,
+      "unknown_units": 4711,
+      "unit_correct": 394140,
+      "unit_count_mismatches": 220,
+      "elapsed_seconds": 4.746812245000001,
+      "unit_accuracy": 0.7354318661019162,
+      "sentence_exact": 0.024270171811155417,
+      "unknown_rate": 0.00879032709495643
+    },
+    "bigram_viterbi": {
+      "sentences": 20313,
+      "sentence_correct": 9328,
+      "units": 535930,
+      "unknown_units": 4711,
+      "unit_correct": 501716,
+      "unit_count_mismatches": 220,
+      "elapsed_seconds": 83.19297451400007,
+      "unit_accuracy": 0.9361595730785737,
+      "sentence_exact": 0.45921331167232804,
+      "unknown_rate": 0.00879032709495643
+    },
+    "context_viterbi": {
+      "sentences": 20313,
+      "sentence_correct": 9764,
+      "units": 535930,
+      "unknown_units": 4711,
+      "unit_correct": 504345,
+      "unit_count_mismatches": 220,
+      "elapsed_seconds": 95.39753826500055,
+      "unit_accuracy": 0.9410650644673745,
+      "sentence_exact": 0.4806773987101856,
+      "unknown_rate": 0.00879032709495643
+    },
+    "oracle_unigram": {
+      "units": 535930,
+      "aligned_units": 528895,
+      "oracle_correct_upper_bound": 411640,
+      "oracle_accuracy_upper_bound": 0.7680853842852612,
+      "ambiguous_plain_surfaces": 1445,
+      "diagnostic_only": true
+    },
+    "wall_seconds": 39.03117664899992
+  },
+  "both_over_90_percent": false,
+  "training_sentences": 933789,
+  "unigram_types": 234840,
+  "bigram_context_types": 234841,
+  "context_trigram_types": 1992373,
+  "dev_sample": 1000,
+  "dev_tuning": [
+    {
+      "context_weight": 0.0,
+      "trigram_weight": 0.0,
+      "metric": 0.9131810988017183
+    },
+    {
+      "context_weight": 0.35,
+      "trigram_weight": 0.5,
+      "metric": 0.9180043710905117
+    },
+    {
+      "context_weight": 0.65,
+      "trigram_weight": 0.8,
+      "metric": 0.9153666440575778
+    },
+    {
+      "context_weight": 1.0,
+      "trigram_weight": 1.0,
+      "metric": 0.9123520988770819
+    },
+    {
+      "context_weight": 0.75,
+      "trigram_weight": 0.0,
+      "metric": 0.9110709171753711
+    },
+    {
+      "context_weight": 0.35,
+      "trigram_weight": 1.2,
+      "metric": 0.9186072801266109
+    }
+  ],
+  "chosen": {
+    "context_weight": 0.35,
+    "trigram_weight": 1.2,
+    "metric": 0.9186072801266109
+  },
+  "scope": "train only; fixed 792/792 original test retained; synthetic stripping; candidate skeleton constrained",
+  "model_sha256": "546c9f8a259dc0f6d924d6aff7a26821cd39ecec81f31add7dee4e01497b201f",
+  "model_bytes": 33672281,
+  "expanded_viterbi_over_90": true,
+  "original_viterbi_over_90": false
+}

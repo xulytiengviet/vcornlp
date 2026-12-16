@@ -1,0 +1,30 @@
+test_models_and_skeleton (test_context_restore.ContextTests.test_models_and_skeleton) ... ok
+test_no_test_training (test_context_restore.ContextTests.test_no_test_training) ... ok
+test_qa_waiver_local_only (test_context_restore.ContextTests.test_qa_waiver_local_only) ... ok
+test_unigram_oracle (test_context_restore.ContextTests.test_unigram_oracle) ... ok
+test_collision_preserved (test_sdk.SDKTests.test_collision_preserved) ... ok
+test_conllu_reader (test_sdk.SDKTests.test_conllu_reader) ... ok
+test_cross_split_protection (test_sdk.SDKTests.test_cross_split_protection) ... ok
+test_doc_split (test_sdk.SDKTests.test_doc_split) ... ok
+test_idempotence_and_integrity (test_sdk.SDKTests.test_idempotence_and_integrity) ... ok
+test_immutable_payload_rollback (test_sdk.SDKTests.test_immutable_payload_rollback) ... ok
+test_labels_masks_and_units (test_sdk.SDKTests.test_labels_masks_and_units) ... ok
+test_missing_span (test_sdk.SDKTests.test_missing_span) ... ok
+test_public_filter (test_sdk.SDKTests.test_public_filter) ... ok
+test_source_approval_gate (test_sdk.SDKTests.test_source_approval_gate) ... ok
+test_tagged_bio_issues (test_sdk.SDKTests.test_tagged_bio_issues) ... ok
+test_vcorplus_adapter (test_sdk.SDKTests.test_vcorplus_adapter) ... ok
+test_count_and_replay (test_taskbank.TaskBankTests.test_count_and_replay) ... ok
+test_eval_only_gate (test_taskbank.TaskBankTests.test_eval_only_gate) ... ok
+test_extractive_spans_and_eval_duplicates (test_taskbank.TaskBankTests.test_extractive_spans_and_eval_duplicates) ... ok
+test_plain_split_conflict (test_taskbank.TaskBankTests.test_plain_split_conflict) ... ok
+test_question_grounding (test_taskbank.TaskBankTests.test_question_grounding) ... ok
+test_strip (test_taskbank.TaskBankTests.test_strip) ... ok
+test_confidence_no_unknown_accept (test_v04.V04Tests.test_confidence_no_unknown_accept) ... ok
+test_faq100_three_views_and_private (test_v04.V04Tests.test_faq100_three_views_and_private) ... ok
+test_pap_columns_and_alignment (test_v04.V04Tests.test_pap_columns_and_alignment) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.973s
+
+OK

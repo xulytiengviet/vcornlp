@@ -1,0 +1,17 @@
+{
+  "database_bytes": 1952624640,
+  "compressed_bytes": 624371744,
+  "compression": "zstd -T3 -3",
+  "sha256": "2f7ef0a7c626a79438ab9b7f387211b7e2ac4852464050ce3df9888a35303c1e",
+  "uncompressed_sha256": "6dd64a3e9ec191bb22ac518205e08bd4068721fe95adee66061e79c1642f1a62",
+  "decompressed_sha256": "6dd64a3e9ec191bb22ac518205e08bd4068721fe95adee66061e79c1642f1a62",
+  "compression_roundtrip_pass": true,
+  "scope": "local-only (VCorplus and authored unreviewed QA); no upload to publicly writable Drive",
+  "public_subset": {
+    "file": "VCorNLP-v0.4-public-corpus.zip",
+    "drive_file_id": "19npHEcxw2zBAQuVxgH8kx6AmhR5TAghJ",
+    "bytes": 40618601,
+    "sha256": "28eb6a3011a8880e006bb60c7cf1326966dc4dcbd2723dacf0308259c05b1473",
+    "roundtrip_pass": true
+  }
+}

@@ -1,5 +1,4 @@
 """Additional 74 authored everyday FAQs. Combined with qa_seed.py: exactly 100."""
-from qa_seed import rows as seed
 import argparse,json
 from pathlib import Path
 FACTS = """

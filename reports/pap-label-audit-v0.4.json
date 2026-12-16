@@ -1,0 +1,32 @@
+{
+  "tag_types": {
+    "pos": 22,
+    "chunk": 7,
+    "ner": 11,
+    "fifth": 2
+  },
+  "tag_counts": {
+    "pos": 3711201,
+    "chunk": 3711201,
+    "ner": 3711201,
+    "fifth": 3711201
+  },
+  "bio_transition_warnings": {
+    "chunk": 10,
+    "ner": 2
+  },
+  "ner_labels": {
+    "O": 3302328,
+    "B-ĐT": 67001,
+    "I-ĐT": 48084,
+    "B-CQ": 62915,
+    "B-NG": 35647,
+    "I-NG": 35648,
+    "I-CQ": 18166,
+    "B-VBPL": 25522,
+    "I-VBPL": 84604,
+    "B-SL": 14722,
+    "I-SL": 16564
+  },
+  "scope": "Preserved source annotations; warnings not silently corrected; per-source scheme, no accuracy benchmark"
+}

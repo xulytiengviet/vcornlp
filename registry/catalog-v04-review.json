@@ -6,49 +6,105 @@
       "name": "Underthesea",
       "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/undertheseanlp/underthesea"
+      "url": "https://github.com/undertheseanlp/underthesea",
+      "repo_metadata": {
+        "full_name": "undertheseanlp/underthesea",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "Apache-2.0",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 2,
       "name": "VnCoreNLP",
       "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/vncorenlp/VnCoreNLP"
+      "url": "https://github.com/vncorenlp/VnCoreNLP",
+      "repo_metadata": {
+        "full_name": "vncorenlp/VnCoreNLP",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "NOASSERTION",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 3,
       "name": "PhoNLP",
       "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/VinAIResearch/PhoNLP"
+      "url": "https://github.com/VinAIResearch/PhoNLP",
+      "repo_metadata": {
+        "full_name": "VinAIResearch/PhoNLP",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "BSD-3-Clause",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 4,
       "name": "UD Vietnamese-VTB",
       "status": "verified-imported",
       "license": "CC-BY-SA-4.0",
-      "url": "https://github.com/UniversalDependencies/UD_Vietnamese-VTB"
+      "url": "https://github.com/UniversalDependencies/UD_Vietnamese-VTB",
+      "repo_metadata": {
+        "full_name": "UniversalDependencies/UD_Vietnamese-VTB",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "CC-BY-SA-4.0",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": true
+      }
     },
     {
       "index": 5,
       "name": "NLP-Vietnamese-progress",
       "status": "catalog-not-corpus",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/HuynhXuanLam-IT44/NLP-Vietnamese-progress"
+      "url": "https://github.com/HuynhXuanLam-IT44/NLP-Vietnamese-progress",
+      "repo_metadata": {
+        "full_name": "HuynhXuanLam-IT44/NLP-Vietnamese-progress",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 6,
       "name": "nom-vn",
       "status": "candidate-not-admitted",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/nrl-ai/nom-vn"
+      "url": "https://github.com/nrl-ai/nom-vn",
+      "repo_metadata": {
+        "full_name": "nrl-ai/nom-vn",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "Apache-2.0",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 7,
       "name": "yammdd/vietnamese-text-normalization",
       "status": "candidate-not-admitted",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/yammdd/vietnamese-text-normalization"
+      "url": "https://github.com/yammdd/vietnamese-text-normalization",
+      "repo_metadata": {
+        "full_name": "yammdd/vietnamese-text-normalization",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 8,
@@ -62,56 +118,120 @@
       "name": "vi-tokenizer (Rust port of pyvi)",
       "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/mayocream/vi-tokenizer"
+      "url": "https://github.com/mayocream/vi-tokenizer",
+      "repo_metadata": {
+        "full_name": "mayocream/vi-tokenizer",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "MIT",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 10,
       "name": "XQuAD",
       "status": "verified-eval-only",
       "license": "CC-BY-SA-4.0",
-      "url": "https://github.com/google-deepmind/xquad"
+      "url": "https://github.com/google-deepmind/xquad",
+      "repo_metadata": {
+        "full_name": "google-deepmind/xquad",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": true
+      }
     },
     {
       "index": 11,
       "name": "VMLU",
       "status": "candidate-not-admitted",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/ZaloAI-Jaist/VMLU"
+      "url": "https://github.com/ZaloAI-Jaist/VMLU",
+      "repo_metadata": {
+        "full_name": "ZaloAI-Jaist/VMLU",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "MIT",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 12,
       "name": "MLQA",
       "status": "candidate-not-admitted",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/facebookresearch/MLQA"
+      "url": "https://github.com/facebookresearch/MLQA",
+      "repo_metadata": {
+        "full_name": "facebookresearch/MLQA",
+        "default_branch": "main",
+        "archived": true,
+        "code_license": "NOASSERTION",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 13,
       "name": "VietnameseDatasets",
       "status": "catalog-not-corpus",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/kietnv/VietnameseDatasets"
+      "url": "https://github.com/kietnv/VietnameseDatasets",
+      "repo_metadata": {
+        "full_name": "kietnv/VietnameseDatasets",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "MIT",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 14,
       "name": "ViLegalLM",
       "status": "candidate-not-admitted",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/ntphuc149/ViLegalLM"
+      "url": "https://github.com/ntphuc149/ViLegalLM",
+      "repo_metadata": {
+        "full_name": "ntphuc149/ViLegalLM",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "Apache-2.0",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 15,
       "name": "ViMedAQA",
       "status": "candidate-not-admitted",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/trminhnam/vimedaqa"
+      "url": "https://github.com/trminhnam/vimedaqa",
+      "repo_metadata": {
+        "full_name": "trminhnam/vimedaqa",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 16,
       "name": "ViHERMES",
       "status": "candidate-not-admitted",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/ura-hcmut/ViHERMES"
+      "url": "https://github.com/ura-hcmut/ViHERMES",
+      "repo_metadata": {
+        "full_name": "ura-hcmut/ViHERMES",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "MIT",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 17,
@@ -124,7 +244,15 @@
       "name": "Vietnamese News Dataset (UVN-1)",
       "status": "candidate-not-admitted",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/undertheseanlp/underthesea"
+      "url": "https://github.com/undertheseanlp/underthesea",
+      "repo_metadata": {
+        "full_name": "undertheseanlp/underthesea",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "Apache-2.0",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 19,
@@ -145,144 +273,326 @@
       "name": "PhoBERT",
       "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/VinAIResearch/PhoBERT"
+      "url": "https://github.com/VinAIResearch/PhoBERT",
+      "repo_metadata": {
+        "full_name": "VinAIResearch/PhoBERT",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "MIT",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 22,
       "name": "ViDeBERTa",
       "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/HySonLab/ViDeBERTa"
+      "url": "https://github.com/HySonLab/ViDeBERTa",
+      "repo_metadata": {
+        "full_name": "HySonLab/ViDeBERTa",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "MIT",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 23,
       "name": "viBERT / vELECTRA (FPT)",
       "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/fpt-corp/viBERT"
+      "url": "https://github.com/fpt-corp/viBERT",
+      "repo_metadata": {
+        "full_name": "fpt-corp/viBERT",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 24,
       "name": "PhoW2V",
       "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/datquocnguyen/PhoW2V"
+      "url": "https://github.com/datquocnguyen/PhoW2V",
+      "repo_metadata": {
+        "full_name": "datquocnguyen/PhoW2V",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "AGPL-3.0",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 25,
       "name": "ETNLP",
       "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/vietnlp/etnlp"
+      "url": "https://github.com/vietnlp/etnlp",
+      "repo_metadata": {
+        "full_name": "vietnlp/etnlp",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 26,
       "name": "VietOCR",
       "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/pbcquoc/vietocr"
+      "url": "https://github.com/pbcquoc/vietocr",
+      "repo_metadata": {
+        "full_name": "pbcquoc/vietocr",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "Apache-2.0",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 27,
       "name": "PhoASR",
       "status": "algorithm-or-model-candidate-not-counted-as-source-sentences",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/Qualcomm-AI-research/PhoASR"
+      "url": "https://github.com/Qualcomm-AI-research/PhoASR",
+      "repo_metadata": {
+        "full_name": "Qualcomm-AI-research/PhoASR",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "NOASSERTION",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 28,
       "name": "VietMedKG",
       "status": "candidate-not-admitted",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/HySonLab/VietMedKG"
+      "url": "https://github.com/HySonLab/VietMedKG",
+      "repo_metadata": {
+        "full_name": "HySonLab/VietMedKG",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 29,
       "name": "ViCorpReviews",
       "status": "candidate-not-admitted",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/khanhlonguit/ViCorpReviews"
+      "url": "https://github.com/khanhlonguit/ViCorpReviews",
+      "repo_metadata": {
+        "full_name": "khanhlonguit/ViCorpReviews",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "index": 30,
       "name": "ViDia2Std",
       "status": "candidate-not-admitted",
       "license": "not-verified-in-this-pass",
-      "url": "https://github.com/biuinvincible/ViDia2Std"
+      "url": "https://github.com/biuinvincible/ViDia2Std",
+      "repo_metadata": {
+        "full_name": "biuinvincible/ViDia2Std",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "name": "GPTViet",
       "url": "https://github.com/VietnamAIHub/GPTViet",
       "status": "candidate-not-admitted",
-      "license": "not-verified-in-this-pass"
+      "license": "not-verified-in-this-pass",
+      "repo_metadata": {
+        "full_name": "VietnamAIHub/GPTViet",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "Apache-2.0",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "name": "NLP-Vietnamese-progress resources",
       "url": "https://github.com/undertheseanlp/NLP-Vietnamese-progress/blob/master/tasks/resources.md",
       "status": "candidate-not-admitted",
-      "license": "not-verified-in-this-pass"
+      "license": "not-verified-in-this-pass",
+      "repo_metadata": {
+        "full_name": "undertheseanlp/NLP-Vietnamese-progress",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "name": "VNESEcorpus / VNTQcorpus",
       "url": "https://github.com/undertheseanlp/NLP-Vietnamese-progress/blob/master/tasks/resources.md",
       "status": "candidate-not-admitted",
-      "license": "not-verified-in-this-pass"
+      "license": "not-verified-in-this-pass",
+      "repo_metadata": {
+        "full_name": "undertheseanlp/NLP-Vietnamese-progress",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "name": "NewsCategory",
       "url": "https://github.com/tungnk99/awesome-vietnamese-datasets",
       "status": "candidate-not-admitted",
-      "license": "not-verified-in-this-pass"
+      "license": "not-verified-in-this-pass",
+      "repo_metadata": {
+        "full_name": "tungnk99/awesome-vietnamese-datasets",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "MIT",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "name": "telexyz/data",
       "url": "https://github.com/telexyz/data",
       "status": "candidate-not-admitted",
-      "license": "not-verified-in-this-pass"
+      "license": "not-verified-in-this-pass",
+      "repo_metadata": {
+        "full_name": "telexyz/data",
+        "default_branch": "master",
+        "archived": true,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "name": "undertheseanlp/resources",
       "url": "https://github.com/undertheseanlp/resources",
       "status": "candidate-not-admitted",
-      "license": "not-verified-in-this-pass"
+      "license": "not-verified-in-this-pass",
+      "repo_metadata": {
+        "full_name": "undertheseanlp/resources",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "GPL-3.0",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "name": "vndee catalog",
       "url": "https://github.com/vndee/awsome-vietnamese-nlp",
       "status": "candidate-not-admitted",
-      "license": "not-verified-in-this-pass"
+      "license": "not-verified-in-this-pass",
+      "repo_metadata": {
+        "full_name": "vndee/awsome-vietnamese-nlp",
+        "default_branch": "master",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "name": "telexyz/vi",
       "url": "https://github.com/telexyz/vi",
       "status": "candidate-not-admitted",
-      "license": "not-verified-in-this-pass"
+      "license": "not-verified-in-this-pass",
+      "repo_metadata": {
+        "full_name": "telexyz/vi",
+        "default_branch": "main",
+        "archived": true,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "name": "Vietnamese LLM instruction catalog",
       "url": "https://github.com/Khang-9966/Vietnamese-LLM-instruction-datasets",
       "status": "candidate-not-admitted",
-      "license": "not-verified-in-this-pass"
+      "license": "not-verified-in-this-pass",
+      "repo_metadata": {
+        "full_name": "Khang-9966/Vietnamese-LLM-instruction-datasets",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "name": "Binhvq News Corpus",
       "url": "https://github.com/binhvq/news-corpus",
       "status": "candidate-not-admitted",
-      "license": "not-verified-in-this-pass"
+      "license": "not-verified-in-this-pass",
+      "repo_metadata": {
+        "full_name": "binhvq/news-corpus",
+        "default_branch": "master",
+        "archived": true,
+        "code_license": "MIT",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": false
+      }
     },
     {
       "name": "PAP_NER",
       "url": "https://github.com/nghiemmmm/PhoBERT-Legal-NER",
       "status": "verified-imported",
       "license": "CC-BY-4.0",
-      "lock": "task-pap-ner-lock.json"
+      "lock": "task-pap-ner-lock.json",
+      "repo_metadata": {
+        "full_name": "nghiemmmm/PhoBERT-Legal-NER",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "not-stated",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": true
+      }
     },
     {
       "name": "VCorplus",
       "url": "https://github.com/xulytiengviet/Vcorplus",
       "status": "verified-imported-local",
       "license": "per-record",
-      "lock": "task-vcorplus-lock.json"
+      "lock": "task-vcorplus-lock.json",
+      "repo_metadata": {
+        "full_name": "xulytiengviet/Vcorplus",
+        "default_branch": "main",
+        "archived": false,
+        "code_license": "MIT",
+        "checked": "2026-12-16",
+        "data_license_independently_verified": true
+      }
     }
-  ]
+  ],
+  "github_metadata_check": {
+    "attempted": 38,
+    "resolved": 38,
+    "warning": "Repository-level license never establishes the license of linked corpora or weights.",
+    "distinct_repositories": 36
+  }
 }

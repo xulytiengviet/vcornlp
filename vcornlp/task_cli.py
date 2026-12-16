@@ -68,5 +68,9 @@ def main():
             emit(report)
         elif a.cmd=="answer":emit(b.answer(a.question))
         else:
-            model=Restorer.load(a.model);out,n=model.restore(a.text);emit({"input":a.text,"restored":out,"unknown_units":n})
+            if str(a.model).endswith(".gz"):
+                from .context_restore import ContextRestorer
+                model=ContextRestorer.load(a.model)
+            else:model=Restorer.load(a.model)
+            out,n=model.restore(a.text);emit({"input":a.text,"restored":out,"unknown_units":n})
 if __name__=="__main__":main()

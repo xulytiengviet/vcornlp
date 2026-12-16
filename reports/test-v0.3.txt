@@ -22,6 +22,6 @@ test_question_grounding (test_taskbank.TaskBankTests.test_question_grounding) ..
 test_strip (test_taskbank.TaskBankTests.test_strip) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 1.610s
+Ran 22 tests in 1.558s
 
 OK

@@ -2,7 +2,9 @@
 
 **v0.3.0 | 600k source-corpus gate + Context Viterbi**
 
-- 81/81 VCorplus shards acquired and SHA-256 verified; 980,211 upstream source occurrences before deduplication.
+- 81/81 VCorplus shards imported and compressed/decompressed SHA-256 verified; 983,534 actual raw source occurrences (including UD-VTB), 974,890 unique usable source sentences (97.489% of 1M), 600k PASS.
+- 933,789 train / 20,739 dev / 20,362 test; 226 local train QA / 1,190 held-out test QA; integrity OK, 0 FK violations.
+- [Full audit](reports/taskbank-v0.3-final.json). The million target remains FAIL (25,110 sentences short).
 - Strict Unigram ceiling on the original test: 78.50%; no false >90% claim.
 - Contextual Viterbi and explicit local QA waiver for the 26 authored general fixtures; no gold relabeling.
 - [Methods, source review, reproduction](docs/RESTORE-60PCT.md) · [Unigram diagnostic](reports/unigram-ceiling-v0.3.json).

@@ -1,0 +1,108 @@
+{
+  "schema": 2,
+  "target": 1000000,
+  "raw_occurrences": 983534,
+  "unique_corpus_sentences": 975073,
+  "usable_unique_corpus_sentences": 974890,
+  "usable_by_split": {
+    "train": 933789,
+    "dev": 20739,
+    "test": 20362
+  },
+  "restoration_by_split": {
+    "train": 932285,
+    "dev": 20718,
+    "test": 20313
+  },
+  "qa_raw": 1416,
+  "qa_usable_by_split": {
+    "train": 226,
+    "dev": 0,
+    "test": 1190
+  },
+  "qa_breakdown": [
+    {
+      "task": "extractive",
+      "origin": "xquad-vi@7d30520c",
+      "review": "dataset",
+      "split": "test",
+      "count": 1190
+    },
+    {
+      "task": "general",
+      "origin": "AI-authored-fixture",
+      "review": "needs-human-review",
+      "split": "train",
+      "count": 26
+    },
+    {
+      "task": "math",
+      "origin": "deterministic-arithmetic-v1",
+      "review": "algorithm-verified",
+      "split": "train",
+      "count": 200
+    }
+  ],
+  "qa_invalid": 0,
+  "qa_needs_human_review": 0,
+  "qa_user_waived_count": 26,
+  "cross_split_hashes": {
+    "cqn": 183,
+    "cvnss": 183,
+    "plain": 183
+  },
+  "context_cross_split_hashes": 0,
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "counts_exclude_qa_from_corpus_target": true,
+  "structural_pass": true,
+  "million_target_pass": false,
+  "target_600k_pass": true,
+  "source_breakdown": [
+    {
+      "source_id": "ud-vtb@fa713086",
+      "upstream": "ud-vtb@fa713086",
+      "raw_occurrences": 3323
+    },
+    {
+      "source_id": "vcorplus-20m@1.0.0",
+      "upstream": "kubernetes",
+      "raw_occurrences": 2050
+    },
+    {
+      "source_id": "vcorplus-20m@1.0.0",
+      "upstream": "tatoeba",
+      "raw_occurrences": 32505
+    },
+    {
+      "source_id": "vcorplus-20m@1.0.0",
+      "upstream": "uvw",
+      "raw_occurrences": 909225
+    },
+    {
+      "source_id": "vcorplus-20m@1.0.0",
+      "upstream": "vie1934",
+      "raw_occurrences": 36431
+    }
+  ],
+  "verified_corpus_import_batches": 84,
+  "verified_vcorplus_shards": 81,
+  "qa_general_retrieval_smoke": {
+    "status": "matched",
+    "answer": "Hà Nội.",
+    "qa_id": "28393c43c44c947f31280df1bb6d2143c153303cb4c5e891b9067c1dbc8f8a5b",
+    "origin": "AI-authored-fixture",
+    "review": "needs-human-review",
+    "review_waiver": "user-waived-human-review",
+    "evidence": {
+      "options": null,
+      "references": [
+        {
+          "note": "Requires independent verification before training",
+          "type": "draft-no-external-reference"
+        }
+      ]
+    },
+    "url": "https://github.com/xulytiengviet/vcornlp"
+  }
+}

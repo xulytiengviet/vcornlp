@@ -24,6 +24,8 @@ class ContextRestorer(Restorer):
     def fit(self,rows,ambiguous=None):
         # ambiguous is an optional train-only set of plain tokens; context counts
         # are restricted to these to keep memory bounded; other forms use bigrams.
+        if self.uni:raise ValueError("Fit a fresh ContextRestorer instance")
+        self.score.cache_clear()
         count=0;start=self._id("<s>");end=self._id("</s>")
         for row in rows:
             if row["split"]!="train":raise ValueError("Train required")
@@ -51,6 +53,9 @@ class ContextRestorer(Restorer):
             for r,n in counts.items():
                 if r!="</s>":self.left[lp][r]+=n
                 if l!="<s>":self.right[plain(r)][l]+=n
+    @lru_cache(maxsize=500000)
+    def score(self,prev,w):
+        return super().score(prev,w)
     def _emission(self,l,r,cands):
         ns=[self.uni[w]+.5 for w in cands];total=sum(ns)
         pri=[n/total for n in ns]
@@ -66,7 +71,17 @@ class ContextRestorer(Restorer):
             out[w]=self.cw*(math.log(pl)+math.log(pr)-2*math.log(pri[i]))+self.tw*(math.log(pt)-math.log(pri[i]))
         return out
     def restore(self,text,use_context=True):
-        if use_context is False:return super().restore(text,False)
+        if use_context is False:
+            out=[];end=0;unknown=0
+            for m in words(text):
+                raw=m.group();key=raw.lower()
+                if plain(raw)!=raw:w=key
+                elif self.index.get(key):w=self.index[key][0][1]
+                else:w=key;unknown+=1
+                out.extend((text[end:m.start()],pattern(raw,w)));end=m.end()
+            out.append(text[end:]);result="".join(out)
+            if plain(result)!=plain(text):raise ValueError("Skeleton changed")
+            return result,unknown
         if use_context=="bigram":return super().restore(text,True)
         spans=list(words(text));raws=[m.group() for m in spans]
         ps=["<s>",*[plain(x.lower()) for x in raws],"</s>"]

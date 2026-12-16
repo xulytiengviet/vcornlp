@@ -1,0 +1,21 @@
+{
+  "raw": 983534,
+  "vcorplus_shards": 81,
+  "usable_by_split": {
+    "train": 933789,
+    "dev": 20739,
+    "test": 20362
+  },
+  "restoration_by_split": {
+    "train": 932285,
+    "dev": 20718,
+    "test": 20313
+  },
+  "usable_unique": 974890,
+  "conflicts": {
+    "cqn": 183,
+    "cvnss": 183,
+    "plain": 183
+  },
+  "qa_waived": 26
+}

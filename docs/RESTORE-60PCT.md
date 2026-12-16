@@ -1,5 +1,15 @@
 # VCorNLP v0.3 — corpus expansion and honest >90% restoration gate
 
+## Final verified corpus result
+
+81/81 VCorplus shards and all UD-VTB splits imported. 983,534 raw source
+occurrences; 975,073 normalized unique; 974,890 eligible after cross-split
+filtering (97.489% of 1M). 933,789 train / 20,739 dev / 20,362 test.
+600k target PASS; 1M target FAIL (25,110 short). SQLite integrity OK, no
+foreign key violations; exact leakage filtering excludes 183 hash groups
+per view. Near-duplicate detection is outstanding.
+Full audit: [taskbank-v0.3-final.json](../reports/taskbank-v0.3-final.json).
+
 ## Source acquisition
 
 Locked upstream VCorplus revision 2ef9143d638cfe37521e3984d356a1a8cf7b27d9:
@@ -72,6 +82,7 @@ retrieval is not a free-form or independent QA benchmark.
 ## Reproduce
 
 ```bash
+cp data-private/tasks-v2.sqlite data-private/tasks-v3.sqlite
 python tools/build_available.py --db data-private/tasks-v3.sqlite \
   --root /path/to/Vcorplus/data/v1 --converter /path/to/pinned.js \
   --report reports/taskbank-v0.3.json --min-unique 600000
